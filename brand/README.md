@@ -35,9 +35,10 @@ Sandhopper is a WatchFor-integrated monitoring agent for sandbox environments. I
 - PNG files are transparent RGBA exports; the dark badge has a deliberately filled navy rounded square, with transparent outer corners.
 - Choose the primary logo on light backgrounds and dark-background variant on dark surfaces. Monochrome alternatives are included for restricted palettes.
 - Use square icon variants for square UI slots, and the standalone mark when you need natural proportions. Keep aspect ratios and padding intact.
+- `favicons/sandhopper-favicon.svg` and the 16 px sizes are drawn for 16 pixels, where a browser tab shows them; from 32 px on the PNGs show the mark itself.
 - Use the optically simplified favicon SVG when supported, the multi-resolution ICO as fallback, and the 180px PNG for Apple touch icons. PWA PNG sizes are provided (not certified maskable; use `purpose: "any"`).
 - Do not use the horizontal wordmark as a favicon. Do not recolor unless required by the theme and do not stretch, crop, rotate or redraw the mark.
-- The SVGs were traced from the approved raster logo concept, with flat brand colors and slight curve simplification.
+- The grasshopper was traced from the approved raster logo concept, with flat brand colors and slight curve simplification. The letters of the wordmark are drawn: straight stems, round bowls, one stroke width.
 
 Example HTML (assuming the whole kit is deployed under /assets/sandhopper/):
 
