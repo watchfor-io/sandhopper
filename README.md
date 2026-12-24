@@ -19,6 +19,8 @@ For servers that stay, use [watchfor-agent](https://github.com/watchfor-io/agent
 - **Outbound HTTPS only.** It opens no port and takes no commands.
 - **Next to code nobody trusts.** Whatever it reads may be hostile, and its
   token can do one thing: send the numbers of this one sandbox.
+- **Free or off.** What the kernel counts anyway is on from the first second.
+  Anything that would slow the sandbox down runs only when somebody asks.
 - **Snapshots are normal.** A sandbox restored from a snapshot is a new one:
   new id, new connection, no rates across the gap.
 
@@ -41,6 +43,13 @@ the sandbox nothing it would notice.
 | Work waits for memory, processes killed | too little memory | more memory, and which process used it |
 | Work waits for disk | slow or full disk | smaller image, cache in memory |
 | Slow lookups and connections | network or a far region | a closer region, a local mirror |
+
+### More answers that cost nothing
+
+- **Is the size right?** "Used 310 MB of 2 GB at most: a smaller sandbox is enough."
+- **Paid for doing nothing.** "7 of 10 minutes nothing ran."
+- **What was killed for memory,** when, and which process was most likely the cause.
+- **How fast it came up,** from the start to the first work, next to earlier runs.
 
 ### Speed test, only when asked
 
