@@ -1,0 +1,747 @@
+"cold","rust beside","init to user ready (ms)",1,80.744,3.04
+"cold","rust beside","init to user's work done (ms)",1,220.471,3.04
+"cold","rust beside","agent start to first batch accepted (ms)",1,34.07300000000001,3.04
+"cold","rust wait","init to user ready (ms)",1,74.005,3.04
+"cold","rust wait","init to user's work done (ms)",1,216.1,3.04
+"cold","rust wait","agent start to first batch accepted (ms)",1,11.926000000000016,3.04
+"cold","hopper beside","init to user ready (ms)",1,71.832,3.04
+"cold","hopper beside","init to user's work done (ms)",1,209.137,3.04
+"cold","hopper beside","agent start to first batch accepted (ms)",1,16.271000000000015,3.04
+"cold","hopper wait","init to user ready (ms)",1,80.44,3.04
+"cold","hopper wait","init to user's work done (ms)",1,219.05800000000002,3.04
+"cold","hopper wait","agent start to first batch accepted (ms)",1,14.391999999999996,3.04
+"cold","idle beside","init to user ready (ms)",1,68.953,3.04
+"cold","idle beside","init to user's work done (ms)",1,209.07700000000003,3.04
+"cold","idle beside","agent start to first batch accepted (ms)",1,16.052999999999997,3.04
+"cold","idle wait","init to user ready (ms)",1,75.148,3.04
+"cold","idle wait","init to user's work done (ms)",1,217.81199999999998,3.04
+"cold","idle wait","agent start to first batch accepted (ms)",1,14.134999999999991,3.04
+"cold","hopper run","init to user ready (ms)",1,73.24800000000002,3.04
+"cold","hopper run","init to user's work done (ms)",1,213.142,3.04
+"cold","idle run","init to user ready (ms)",1,76.77199999999999,2.87
+"cold","idle run","init to user's work done (ms)",1,217.803,2.87
+"cold","none","init to user ready (ms)",1,68.55199999999999,2.87
+"cold","none","init to user's work done (ms)",1,208.875,2.87
+"cold","rust wait","init to user ready (ms)",2,72.33099999999999,2.87
+"cold","rust wait","init to user's work done (ms)",2,211.98899999999998,2.87
+"cold","rust wait","agent start to first batch accepted (ms)",2,11.27000000000001,2.87
+"cold","hopper beside","init to user ready (ms)",2,75.899,2.72
+"cold","hopper beside","init to user's work done (ms)",2,214.41400000000002,2.72
+"cold","hopper beside","agent start to first batch accepted (ms)",2,16.283999999999992,2.72
+"cold","hopper wait","init to user ready (ms)",2,81.12100000000001,2.72
+"cold","hopper wait","init to user's work done (ms)",2,222.94500000000002,2.72
+"cold","hopper wait","agent start to first batch accepted (ms)",2,13.960000000000008,2.72
+"cold","idle beside","init to user ready (ms)",2,71.36000000000001,2.72
+"cold","idle beside","init to user's work done (ms)",2,212.394,2.72
+"cold","idle beside","agent start to first batch accepted (ms)",2,16.437999999999988,2.72
+"cold","idle wait","init to user ready (ms)",2,77.56,2.59
+"cold","idle wait","init to user's work done (ms)",2,220.827,2.59
+"cold","idle wait","agent start to first batch accepted (ms)",2,13.490000000000009,2.59
+"cold","hopper run","init to user ready (ms)",2,73.26700000000002,2.59
+"cold","hopper run","init to user's work done (ms)",2,213.497,2.59
+"cold","idle run","init to user ready (ms)",2,71.06800000000001,2.59
+"cold","idle run","init to user's work done (ms)",2,209.48,2.59
+"cold","none","init to user ready (ms)",2,70.375,2.54
+"cold","none","init to user's work done (ms)",2,209.335,2.54
+"cold","rust beside","init to user ready (ms)",2,70.56599999999997,2.54
+"cold","rust beside","init to user's work done (ms)",2,211.998,2.54
+"cold","rust beside","agent start to first batch accepted (ms)",2,28.339,2.54
+"cold","hopper beside","init to user ready (ms)",3,70.214,2.54
+"cold","hopper beside","init to user's work done (ms)",3,210.19299999999998,2.54
+"cold","hopper beside","agent start to first batch accepted (ms)",3,15.879999999999995,2.54
+"cold","hopper wait","init to user ready (ms)",3,74.357,2.54
+"cold","hopper wait","init to user's work done (ms)",3,213.71200000000002,2.54
+"cold","hopper wait","agent start to first batch accepted (ms)",3,13.608000000000004,2.54
+"cold","idle beside","init to user ready (ms)",3,77.464,2.41
+"cold","idle beside","init to user's work done (ms)",3,217.897,2.41
+"cold","idle beside","agent start to first batch accepted (ms)",3,16.465000000000003,2.41
+"cold","idle wait","init to user ready (ms)",3,77.018,2.41
+"cold","idle wait","init to user's work done (ms)",3,218.455,2.41
+"cold","idle wait","agent start to first batch accepted (ms)",3,13.171999999999997,2.41
+"cold","hopper run","init to user ready (ms)",3,70.05499999999998,2.41
+"cold","hopper run","init to user's work done (ms)",3,211.11399999999998,2.41
+"cold","idle run","init to user ready (ms)",3,68.423,2.30
+"cold","idle run","init to user's work done (ms)",3,207.471,2.30
+"cold","none","init to user ready (ms)",3,67.03200000000001,2.30
+"cold","none","init to user's work done (ms)",3,207.264,2.30
+"cold","rust beside","init to user ready (ms)",3,69.221,2.30
+"cold","rust beside","init to user's work done (ms)",3,208.97099999999998,2.30
+"cold","rust beside","agent start to first batch accepted (ms)",3,54.91499999999999,2.30
+"cold","rust wait","init to user ready (ms)",3,77.406,2.44
+"cold","rust wait","init to user's work done (ms)",3,217.95899999999997,2.44
+"cold","rust wait","agent start to first batch accepted (ms)",3,11.754999999999995,2.44
+"cold","hopper wait","init to user ready (ms)",4,72.33100000000002,2.44
+"cold","hopper wait","init to user's work done (ms)",4,215.98700000000002,2.44
+"cold","hopper wait","agent start to first batch accepted (ms)",4,13.406000000000006,2.44
+"cold","idle beside","init to user ready (ms)",4,82.554,2.44
+"cold","idle beside","init to user's work done (ms)",4,223.36200000000002,2.44
+"cold","idle beside","agent start to first batch accepted (ms)",4,15.695000000000022,2.44
+"cold","idle wait","init to user ready (ms)",4,81.53800000000001,2.44
+"cold","idle wait","init to user's work done (ms)",4,220.11999999999998,2.44
+"cold","idle wait","agent start to first batch accepted (ms)",4,13.681000000000012,2.44
+"cold","hopper run","init to user ready (ms)",4,71.65299999999999,2.32
+"cold","hopper run","init to user's work done (ms)",4,211.48100000000002,2.32
+"cold","idle run","init to user ready (ms)",4,68.26000000000002,2.32
+"cold","idle run","init to user's work done (ms)",4,207.906,2.32
+"cold","none","init to user ready (ms)",4,73.63300000000001,2.32
+"cold","none","init to user's work done (ms)",4,215.44400000000002,2.32
+"cold","rust beside","init to user ready (ms)",4,65.203,2.38
+"cold","rust beside","init to user's work done (ms)",4,208.35900000000004,2.38
+"cold","rust beside","agent start to first batch accepted (ms)",4,68.70600000000002,2.38
+"cold","rust wait","init to user ready (ms)",4,74.582,2.38
+"cold","rust wait","init to user's work done (ms)",4,215.443,2.38
+"cold","rust wait","agent start to first batch accepted (ms)",4,12.356000000000023,2.38
+"cold","hopper beside","init to user ready (ms)",4,64.619,2.38
+"cold","hopper beside","init to user's work done (ms)",4,204.70399999999998,2.38
+"cold","hopper beside","agent start to first batch accepted (ms)",4,12.302999999999997,2.38
+"cold","idle beside","init to user ready (ms)",5,70.96499999999997,2.27
+"cold","idle beside","init to user's work done (ms)",5,210.65299999999996,2.27
+"cold","idle beside","agent start to first batch accepted (ms)",5,15.837999999999994,2.27
+"cold","idle wait","init to user ready (ms)",5,68.94200000000001,2.27
+"cold","idle wait","init to user's work done (ms)",5,211.388,2.27
+"cold","idle wait","agent start to first batch accepted (ms)",5,13.52800000000002,2.27
+"cold","hopper run","init to user ready (ms)",5,74.977,2.27
+"cold","hopper run","init to user's work done (ms)",5,216.516,2.27
+"cold","idle run","init to user ready (ms)",5,73.244,2.27
+"cold","idle run","init to user's work done (ms)",5,212.57999999999998,2.27
+"cold","none","init to user ready (ms)",5,67.548,2.25
+"cold","none","init to user's work done (ms)",5,208.36499999999998,2.25
+"cold","rust beside","init to user ready (ms)",5,73.20999999999998,2.25
+"cold","rust beside","init to user's work done (ms)",5,215.21499999999997,2.25
+"cold","rust beside","agent start to first batch accepted (ms)",5,71.95600000000002,2.25
+"cold","rust wait","init to user ready (ms)",5,70.66400000000002,2.25
+"cold","rust wait","init to user's work done (ms)",5,212.774,2.25
+"cold","rust wait","agent start to first batch accepted (ms)",5,12.291000000000025,2.25
+"cold","hopper beside","init to user ready (ms)",5,74.422,2.22
+"cold","hopper beside","init to user's work done (ms)",5,216.024,2.22
+"cold","hopper beside","agent start to first batch accepted (ms)",5,16.718999999999994,2.22
+"cold","hopper wait","init to user ready (ms)",5,71.333,2.22
+"cold","hopper wait","init to user's work done (ms)",5,212.03700000000003,2.22
+"cold","hopper wait","agent start to first batch accepted (ms)",5,13.105999999999995,2.22
+"cold","idle wait","init to user ready (ms)",6,76.743,2.22
+"cold","idle wait","init to user's work done (ms)",6,221.15900000000002,2.22
+"cold","idle wait","agent start to first batch accepted (ms)",6,13.795999999999992,2.22
+"cold","hopper run","init to user ready (ms)",6,77.34199999999998,2.29
+"cold","hopper run","init to user's work done (ms)",6,220.934,2.29
+"cold","idle run","init to user ready (ms)",6,70.50900000000001,2.29
+"cold","idle run","init to user's work done (ms)",6,215.86,2.29
+"cold","none","init to user ready (ms)",6,70.50999999999999,2.29
+"cold","none","init to user's work done (ms)",6,215.832,2.29
+"cold","rust beside","init to user ready (ms)",6,70.721,2.29
+"cold","rust beside","init to user's work done (ms)",6,219.821,2.29
+"cold","rust beside","agent start to first batch accepted (ms)",6,32.98400000000001,2.29
+"cold","rust wait","init to user ready (ms)",6,76.917,2.26
+"cold","rust wait","init to user's work done (ms)",6,220.951,2.26
+"cold","rust wait","agent start to first batch accepted (ms)",6,11.881,2.26
+"cold","hopper beside","init to user ready (ms)",6,71.90800000000002,2.26
+"cold","hopper beside","init to user's work done (ms)",6,213.531,2.26
+"cold","hopper beside","agent start to first batch accepted (ms)",6,16.127999999999986,2.26
+"cold","hopper wait","init to user ready (ms)",6,73.691,2.26
+"cold","hopper wait","init to user's work done (ms)",6,213.02,2.26
+"cold","hopper wait","agent start to first batch accepted (ms)",6,13.334000000000003,2.26
+"cold","idle beside","init to user ready (ms)",6,67.94300000000001,2.24
+"cold","idle beside","init to user's work done (ms)",6,208.63400000000001,2.24
+"cold","idle beside","agent start to first batch accepted (ms)",6,16.177999999999997,2.24
+"cold","hopper run","init to user ready (ms)",7,75.27900000000002,2.24
+"cold","hopper run","init to user's work done (ms)",7,215.153,2.24
+"cold","idle run","init to user ready (ms)",7,71.36599999999999,2.24
+"cold","idle run","init to user's work done (ms)",7,212.428,2.24
+"cold","none","init to user ready (ms)",7,67.16400000000002,2.22
+"cold","none","init to user's work done (ms)",7,207.14200000000002,2.22
+"cold","rust beside","init to user ready (ms)",7,71.34900000000002,2.22
+"cold","rust beside","init to user's work done (ms)",7,213.765,2.22
+"cold","rust beside","agent start to first batch accepted (ms)",7,72.701,2.22
+"cold","rust wait","init to user ready (ms)",7,71.702,2.22
+"cold","rust wait","init to user's work done (ms)",7,212.586,2.22
+"cold","rust wait","agent start to first batch accepted (ms)",7,11.631,2.22
+"cold","hopper beside","init to user ready (ms)",7,73.72,2.20
+"cold","hopper beside","init to user's work done (ms)",7,216.583,2.20
+"cold","hopper beside","agent start to first batch accepted (ms)",7,16.09699999999998,2.20
+"cold","hopper wait","init to user ready (ms)",7,70.543,2.20
+"cold","hopper wait","init to user's work done (ms)",7,211.58200000000002,2.20
+"cold","hopper wait","agent start to first batch accepted (ms)",7,13.611999999999995,2.20
+"cold","idle beside","init to user ready (ms)",7,77.32499999999999,2.20
+"cold","idle beside","init to user's work done (ms)",7,219.451,2.20
+"cold","idle beside","agent start to first batch accepted (ms)",7,15.653999999999996,2.20
+"cold","idle wait","init to user ready (ms)",7,70.894,2.20
+"cold","idle wait","init to user's work done (ms)",7,210.453,2.20
+"cold","idle wait","agent start to first batch accepted (ms)",7,13.617999999999995,2.20
+"cold","idle run","init to user ready (ms)",8,73.061,2.11
+"cold","idle run","init to user's work done (ms)",8,213.761,2.11
+"cold","none","init to user ready (ms)",8,65.07399999999998,2.11
+"cold","none","init to user's work done (ms)",8,204.62900000000002,2.11
+"cold","rust beside","init to user ready (ms)",8,71.358,2.11
+"cold","rust beside","init to user's work done (ms)",8,211.209,2.11
+"cold","rust beside","agent start to first batch accepted (ms)",8,34.28399999999999,2.11
+"cold","rust wait","init to user ready (ms)",8,71.231,2.10
+"cold","rust wait","init to user's work done (ms)",8,213.544,2.10
+"cold","rust wait","agent start to first batch accepted (ms)",8,11.853999999999985,2.10
+"cold","hopper beside","init to user ready (ms)",8,71.564,2.10
+"cold","hopper beside","init to user's work done (ms)",8,211.11400000000003,2.10
+"cold","hopper beside","agent start to first batch accepted (ms)",8,15.968999999999994,2.10
+"cold","hopper wait","init to user ready (ms)",8,73.31200000000001,2.10
+"cold","hopper wait","init to user's work done (ms)",8,217.998,2.10
+"cold","hopper wait","agent start to first batch accepted (ms)",8,13.644000000000005,2.10
+"cold","idle beside","init to user ready (ms)",8,67.90100000000001,2.09
+"cold","idle beside","init to user's work done (ms)",8,207.25500000000002,2.09
+"cold","idle beside","agent start to first batch accepted (ms)",8,16.245000000000005,2.09
+"cold","idle wait","init to user ready (ms)",8,75.012,2.09
+"cold","idle wait","init to user's work done (ms)",8,217.71899999999997,2.09
+"cold","idle wait","agent start to first batch accepted (ms)",8,13.893,2.09
+"cold","hopper run","init to user ready (ms)",8,68.69,2.09
+"cold","hopper run","init to user's work done (ms)",8,209.097,2.09
+"cold","none","init to user ready (ms)",9,67.905,2.09
+"cold","none","init to user's work done (ms)",9,208.946,2.09
+"cold","rust beside","init to user ready (ms)",9,68.25999999999999,2.00
+"cold","rust beside","init to user's work done (ms)",9,212.544,2.00
+"cold","rust beside","agent start to first batch accepted (ms)",9,96.237,2.00
+"cold","rust wait","init to user ready (ms)",9,71.83099999999999,2.00
+"cold","rust wait","init to user's work done (ms)",9,211.876,2.00
+"cold","rust wait","agent start to first batch accepted (ms)",9,12.093999999999994,2.00
+"cold","hopper beside","init to user ready (ms)",9,70.31,2.00
+"cold","hopper beside","init to user's work done (ms)",9,209.26299999999998,2.00
+"cold","hopper beside","agent start to first batch accepted (ms)",9,15.558999999999997,2.00
+"cold","hopper wait","init to user ready (ms)",9,75.061,1.92
+"cold","hopper wait","init to user's work done (ms)",9,212.55599999999998,1.92
+"cold","hopper wait","agent start to first batch accepted (ms)",9,13.765999999999991,1.92
+"cold","idle beside","init to user ready (ms)",9,74.095,1.92
+"cold","idle beside","init to user's work done (ms)",9,214.11200000000002,1.92
+"cold","idle beside","agent start to first batch accepted (ms)",9,16.458,1.92
+"cold","idle wait","init to user ready (ms)",9,72.685,1.92
+"cold","idle wait","init to user's work done (ms)",9,210.342,1.92
+"cold","idle wait","agent start to first batch accepted (ms)",9,13.921999999999997,1.92
+"cold","hopper run","init to user ready (ms)",9,76.67500000000001,1.93
+"cold","hopper run","init to user's work done (ms)",9,216.623,1.93
+"cold","idle run","init to user ready (ms)",9,68.18300000000002,1.93
+"cold","idle run","init to user's work done (ms)",9,207.17,1.93
+"cold","rust beside","init to user ready (ms)",10,73.31200000000001,1.93
+"cold","rust beside","init to user's work done (ms)",10,213.905,1.93
+"cold","rust beside","agent start to first batch accepted (ms)",10,65.58500000000001,1.93
+"cold","rust wait","init to user ready (ms)",10,69.154,1.93
+"cold","rust wait","init to user's work done (ms)",10,209.54999999999998,1.93
+"cold","rust wait","agent start to first batch accepted (ms)",10,12.115999999999985,1.93
+"cold","hopper beside","init to user ready (ms)",10,77.62,1.94
+"cold","hopper beside","init to user's work done (ms)",10,220.063,1.94
+"cold","hopper beside","agent start to first batch accepted (ms)",10,16.296999999999997,1.94
+"cold","hopper wait","init to user ready (ms)",10,70.18800000000002,1.94
+"cold","hopper wait","init to user's work done (ms)",10,210.87400000000002,1.94
+"cold","hopper wait","agent start to first batch accepted (ms)",10,13.494,1.94
+"cold","idle beside","init to user ready (ms)",10,95.22,1.94
+"cold","idle beside","init to user's work done (ms)",10,235.83999999999997,1.94
+"cold","idle beside","agent start to first batch accepted (ms)",10,18.33499999999998,1.94
+"cold","idle wait","init to user ready (ms)",10,91.02699999999999,1.86
+"cold","idle wait","init to user's work done (ms)",10,235.909,1.86
+"cold","idle wait","agent start to first batch accepted (ms)",10,13.550999999999988,1.86
+"cold","hopper run","init to user ready (ms)",10,73.108,1.86
+"cold","hopper run","init to user's work done (ms)",10,213.32299999999998,1.86
+"cold","idle run","init to user ready (ms)",10,72.86699999999999,1.86
+"cold","idle run","init to user's work done (ms)",10,214.239,1.86
+"cold","none","init to user ready (ms)",10,67.155,1.79
+"cold","none","init to user's work done (ms)",10,206.12900000000002,1.79
+"cold","rust wait","init to user ready (ms)",11,82.805,1.79
+"cold","rust wait","init to user's work done (ms)",11,224.82500000000002,1.79
+"cold","rust wait","agent start to first batch accepted (ms)",11,11.694000000000017,1.79
+"cold","hopper beside","init to user ready (ms)",11,69.97399999999999,1.79
+"cold","hopper beside","init to user's work done (ms)",11,209.717,1.79
+"cold","hopper beside","agent start to first batch accepted (ms)",11,15.738,1.79
+"cold","hopper wait","init to user ready (ms)",11,75.543,1.89
+"cold","hopper wait","init to user's work done (ms)",11,213.98900000000003,1.89
+"cold","hopper wait","agent start to first batch accepted (ms)",11,13.965000000000003,1.89
+"cold","idle beside","init to user ready (ms)",11,74.059,1.89
+"cold","idle beside","init to user's work done (ms)",11,213.658,1.89
+"cold","idle beside","agent start to first batch accepted (ms)",11,16.37700000000001,1.89
+"cold","idle wait","init to user ready (ms)",11,77.55799999999999,1.89
+"cold","idle wait","init to user's work done (ms)",11,217.75199999999998,1.89
+"cold","idle wait","agent start to first batch accepted (ms)",11,13.933999999999997,1.89
+"cold","hopper run","init to user ready (ms)",11,70.625,1.89
+"cold","hopper run","init to user's work done (ms)",11,212.367,1.89
+"cold","idle run","init to user ready (ms)",11,70.54499999999999,2.06
+"cold","idle run","init to user's work done (ms)",11,210.177,2.06
+"cold","none","init to user ready (ms)",11,64.84899999999999,2.06
+"cold","none","init to user's work done (ms)",11,205.39,2.06
+"cold","rust beside","init to user ready (ms)",11,67.786,2.06
+"cold","rust beside","init to user's work done (ms)",11,207.706,2.06
+"cold","rust beside","agent start to first batch accepted (ms)",11,53.849999999999994,2.06
+"cold","hopper beside","init to user ready (ms)",12,72.375,1.89
+"cold","hopper beside","init to user's work done (ms)",12,212.396,1.89
+"cold","hopper beside","agent start to first batch accepted (ms)",12,16.036,1.89
+"cold","hopper wait","init to user ready (ms)",12,72.862,1.89
+"cold","hopper wait","init to user's work done (ms)",12,212.33399999999997,1.89
+"cold","hopper wait","agent start to first batch accepted (ms)",12,13.71799999999999,1.89
+"cold","idle beside","init to user ready (ms)",12,71.959,1.89
+"cold","idle beside","init to user's work done (ms)",12,212.679,1.89
+"cold","idle beside","agent start to first batch accepted (ms)",12,15.557999999999993,1.89
+"cold","idle wait","init to user ready (ms)",12,73.053,2.14
+"cold","idle wait","init to user's work done (ms)",12,212.757,2.14
+"cold","idle wait","agent start to first batch accepted (ms)",12,13.735000000000014,2.14
+"cold","hopper run","init to user ready (ms)",12,71.30799999999999,2.14
+"cold","hopper run","init to user's work done (ms)",12,212.29900000000004,2.14
+"cold","idle run","init to user ready (ms)",12,69.834,2.14
+"cold","idle run","init to user's work done (ms)",12,209.055,2.14
+"cold","none","init to user ready (ms)",12,67.274,2.14
+"cold","none","init to user's work done (ms)",12,208.34,2.14
+"cold","rust beside","init to user ready (ms)",12,74.08599999999998,2.29
+"cold","rust beside","init to user's work done (ms)",12,217.087,2.29
+"cold","rust beside","agent start to first batch accepted (ms)",12,56.334,2.29
+"cold","rust wait","init to user ready (ms)",12,69.69199999999998,2.29
+"cold","rust wait","init to user's work done (ms)",12,210.37300000000002,2.29
+"cold","rust wait","agent start to first batch accepted (ms)",12,12.025000000000006,2.29
+"cold","hopper wait","init to user ready (ms)",13,72.06200000000001,2.29
+"cold","hopper wait","init to user's work done (ms)",13,213.16900000000004,2.29
+"cold","hopper wait","agent start to first batch accepted (ms)",13,13.768,2.29
+"cold","idle beside","init to user ready (ms)",13,72.60399999999998,2.35
+"cold","idle beside","init to user's work done (ms)",13,212.27700000000002,2.35
+"cold","idle beside","agent start to first batch accepted (ms)",13,16.024,2.35
+"cold","idle wait","init to user ready (ms)",13,73.755,2.35
+"cold","idle wait","init to user's work done (ms)",13,212.82,2.35
+"cold","idle wait","agent start to first batch accepted (ms)",13,13.480999999999995,2.35
+"cold","hopper run","init to user ready (ms)",13,70.08800000000002,2.35
+"cold","hopper run","init to user's work done (ms)",13,209.95800000000003,2.35
+"cold","idle run","init to user ready (ms)",13,69.05799999999999,2.16
+"cold","idle run","init to user's work done (ms)",13,208.44400000000002,2.16
+"cold","none","init to user ready (ms)",13,66.21699999999998,2.16
+"cold","none","init to user's work done (ms)",13,205.298,2.16
+"cold","rust beside","init to user ready (ms)",13,70.69899999999998,2.16
+"cold","rust beside","init to user's work done (ms)",13,209.318,2.16
+"cold","rust beside","agent start to first batch accepted (ms)",13,20.562999999999988,2.16
+"cold","rust wait","init to user ready (ms)",13,68.17699999999999,2.16
+"cold","rust wait","init to user's work done (ms)",13,209.04000000000002,2.16
+"cold","rust wait","agent start to first batch accepted (ms)",13,11.930999999999983,2.16
+"cold","hopper beside","init to user ready (ms)",13,70.81899999999999,2.07
+"cold","hopper beside","init to user's work done (ms)",13,208.849,2.07
+"cold","hopper beside","agent start to first batch accepted (ms)",13,16.417,2.07
+"cold","idle beside","init to user ready (ms)",14,71.20599999999999,2.07
+"cold","idle beside","init to user's work done (ms)",14,211.02,2.07
+"cold","idle beside","agent start to first batch accepted (ms)",14,15.787999999999982,2.07
+"cold","idle wait","init to user ready (ms)",14,74.298,2.07
+"cold","idle wait","init to user's work done (ms)",14,213.65399999999997,2.07
+"cold","idle wait","agent start to first batch accepted (ms)",14,13.674999999999983,2.07
+"cold","hopper run","init to user ready (ms)",14,69.90299999999999,1.98
+"cold","hopper run","init to user's work done (ms)",14,211.23600000000002,1.98
+"cold","idle run","init to user ready (ms)",14,74.38500000000002,1.98
+"cold","idle run","init to user's work done (ms)",14,215.20300000000003,1.98
+"cold","none","init to user ready (ms)",14,67.35499999999999,1.98
+"cold","none","init to user's work done (ms)",14,208.009,1.98
+"cold","rust beside","init to user ready (ms)",14,64.719,1.90
+"cold","rust beside","init to user's work done (ms)",14,206.471,1.90
+"cold","rust beside","agent start to first batch accepted (ms)",14,112.112,1.90
+"cold","rust wait","init to user ready (ms)",14,70.852,1.90
+"cold","rust wait","init to user's work done (ms)",14,212.61599999999999,1.90
+"cold","rust wait","agent start to first batch accepted (ms)",14,11.402000000000015,1.90
+"cold","hopper beside","init to user ready (ms)",14,70.12300000000002,1.90
+"cold","hopper beside","init to user's work done (ms)",14,213.26000000000002,1.90
+"cold","hopper beside","agent start to first batch accepted (ms)",14,15.74799999999999,1.90
+"cold","hopper wait","init to user ready (ms)",14,69.406,2.07
+"cold","hopper wait","init to user's work done (ms)",14,209.314,2.07
+"cold","hopper wait","agent start to first batch accepted (ms)",14,13.657999999999987,2.07
+"cold","idle wait","init to user ready (ms)",15,70.423,2.07
+"cold","idle wait","init to user's work done (ms)",15,211.01399999999998,2.07
+"cold","idle wait","agent start to first batch accepted (ms)",15,13.626000000000005,2.07
+"cold","hopper run","init to user ready (ms)",15,70.86599999999999,2.07
+"cold","hopper run","init to user's work done (ms)",15,214.11499999999998,2.07
+"cold","idle run","init to user ready (ms)",15,71.12199999999999,2.07
+"cold","idle run","init to user's work done (ms)",15,214.50500000000002,2.07
+"cold","none","init to user ready (ms)",15,69.74100000000001,1.98
+"cold","none","init to user's work done (ms)",15,210.839,1.98
+"cold","rust beside","init to user ready (ms)",15,66.50800000000001,1.98
+"cold","rust beside","init to user's work done (ms)",15,208.513,1.98
+"cold","rust beside","agent start to first batch accepted (ms)",15,80.155,1.98
+"cold","rust wait","init to user ready (ms)",15,74.535,1.98
+"cold","rust wait","init to user's work done (ms)",15,222.75099999999998,1.98
+"cold","rust wait","agent start to first batch accepted (ms)",15,11.831999999999994,1.98
+"cold","hopper beside","init to user ready (ms)",15,71.35,2.07
+"cold","hopper beside","init to user's work done (ms)",15,211.39700000000002,2.07
+"cold","hopper beside","agent start to first batch accepted (ms)",15,16.322000000000003,2.07
+"cold","hopper wait","init to user ready (ms)",15,70.69300000000001,2.07
+"cold","hopper wait","init to user's work done (ms)",15,210.597,2.07
+"cold","hopper wait","agent start to first batch accepted (ms)",15,13.472999999999985,2.07
+"cold","idle beside","init to user ready (ms)",15,77.554,2.07
+"cold","idle beside","init to user's work done (ms)",15,217.104,2.07
+"cold","idle beside","agent start to first batch accepted (ms)",15,16.09899999999999,2.07
+"cold","hopper run","init to user ready (ms)",16,74.422,2.38
+"cold","hopper run","init to user's work done (ms)",16,215.265,2.38
+"cold","idle run","init to user ready (ms)",16,67.80499999999998,2.38
+"cold","idle run","init to user's work done (ms)",16,206.952,2.38
+"cold","none","init to user ready (ms)",16,68.84799999999998,2.38
+"cold","none","init to user's work done (ms)",16,207.71099999999998,2.38
+"cold","rust beside","init to user ready (ms)",16,72.702,2.38
+"cold","rust beside","init to user's work done (ms)",16,214.202,2.38
+"cold","rust beside","agent start to first batch accepted (ms)",16,71.84200000000001,2.38
+"cold","rust wait","init to user ready (ms)",16,72.75,2.35
+"cold","rust wait","init to user's work done (ms)",16,211.14399999999998,2.35
+"cold","rust wait","agent start to first batch accepted (ms)",16,15.97799999999998,2.35
+"cold","hopper beside","init to user ready (ms)",16,70.404,2.35
+"cold","hopper beside","init to user's work done (ms)",16,209.33,2.35
+"cold","hopper beside","agent start to first batch accepted (ms)",16,14.691999999999979,2.35
+"cold","hopper wait","init to user ready (ms)",16,71.513,2.35
+"cold","hopper wait","init to user's work done (ms)",16,212.351,2.35
+"cold","hopper wait","agent start to first batch accepted (ms)",16,13.59299999999999,2.35
+"cold","idle beside","init to user ready (ms)",16,70.33699999999999,2.40
+"cold","idle beside","init to user's work done (ms)",16,209.13199999999998,2.40
+"cold","idle beside","agent start to first batch accepted (ms)",16,15.822000000000003,2.40
+"cold","idle wait","init to user ready (ms)",16,70.19200000000001,2.40
+"cold","idle wait","init to user's work done (ms)",16,211.218,2.40
+"cold","idle wait","agent start to first batch accepted (ms)",16,13.336999999999989,2.40
+"cold","idle run","init to user ready (ms)",17,72.988,2.40
+"cold","idle run","init to user's work done (ms)",17,212.343,2.40
+"cold","none","init to user ready (ms)",17,64.86100000000002,2.69
+"cold","none","init to user's work done (ms)",17,204.56600000000003,2.69
+"cold","rust beside","init to user ready (ms)",17,70.10999999999999,2.69
+"cold","rust beside","init to user's work done (ms)",17,213.42600000000002,2.69
+"cold","rust beside","agent start to first batch accepted (ms)",17,40.867999999999995,2.69
+"cold","rust wait","init to user ready (ms)",17,71.185,2.69
+"cold","rust wait","init to user's work done (ms)",17,212.12600000000003,2.69
+"cold","rust wait","agent start to first batch accepted (ms)",17,12.076999999999998,2.69
+"cold","hopper beside","init to user ready (ms)",17,68.543,2.69
+"cold","hopper beside","init to user's work done (ms)",17,207.29100000000003,2.69
+"cold","hopper beside","agent start to first batch accepted (ms)",17,15.990999999999985,2.69
+"cold","hopper wait","init to user ready (ms)",17,73.548,2.64
+"cold","hopper wait","init to user's work done (ms)",17,211.539,2.64
+"cold","hopper wait","agent start to first batch accepted (ms)",17,13.656000000000006,2.64
+"cold","idle beside","init to user ready (ms)",17,68.56899999999999,2.64
+"cold","idle beside","init to user's work done (ms)",17,209.483,2.64
+"cold","idle beside","agent start to first batch accepted (ms)",17,15.59099999999998,2.64
+"cold","idle wait","init to user ready (ms)",17,80.59800000000001,2.64
+"cold","idle wait","init to user's work done (ms)",17,219.68800000000002,2.64
+"cold","idle wait","agent start to first batch accepted (ms)",17,17.328000000000003,2.64
+"cold","hopper run","init to user ready (ms)",17,69.54400000000001,2.50
+"cold","hopper run","init to user's work done (ms)",17,209.64200000000002,2.50
+"cold","none","init to user ready (ms)",18,68.364,2.50
+"cold","none","init to user's work done (ms)",18,208.038,2.50
+"cold","rust beside","init to user ready (ms)",18,74.62,2.50
+"cold","rust beside","init to user's work done (ms)",18,216.43300000000002,2.50
+"cold","rust beside","agent start to first batch accepted (ms)",18,65.674,2.50
+"cold","rust wait","init to user ready (ms)",18,70.12,2.38
+"cold","rust wait","init to user's work done (ms)",18,210.704,2.38
+"cold","rust wait","agent start to first batch accepted (ms)",18,11.957999999999998,2.38
+"cold","hopper beside","init to user ready (ms)",18,70.97200000000001,2.38
+"cold","hopper beside","init to user's work done (ms)",18,212.55900000000003,2.38
+"cold","hopper beside","agent start to first batch accepted (ms)",18,16.232,2.38
+"cold","hopper wait","init to user ready (ms)",18,73.08500000000001,2.38
+"cold","hopper wait","init to user's work done (ms)",18,212.28099999999998,2.38
+"cold","hopper wait","agent start to first batch accepted (ms)",18,14.016999999999996,2.38
+"cold","idle beside","init to user ready (ms)",18,71.17699999999999,2.38
+"cold","idle beside","init to user's work done (ms)",18,210.478,2.38
+"cold","idle beside","agent start to first batch accepted (ms)",18,14.162999999999982,2.38
+"cold","idle wait","init to user ready (ms)",18,73.029,2.35
+"cold","idle wait","init to user's work done (ms)",18,212.677,2.35
+"cold","idle wait","agent start to first batch accepted (ms)",18,13.639999999999986,2.35
+"cold","hopper run","init to user ready (ms)",18,70.71200000000002,2.35
+"cold","hopper run","init to user's work done (ms)",18,210.78800000000004,2.35
+"cold","idle run","init to user ready (ms)",18,70.60500000000002,2.35
+"cold","idle run","init to user's work done (ms)",18,210.75600000000003,2.35
+"cold","rust beside","init to user ready (ms)",19,68.322,2.24
+"cold","rust beside","init to user's work done (ms)",19,212.54999999999998,2.24
+"cold","rust beside","agent start to first batch accepted (ms)",19,69.53299999999999,2.24
+"cold","rust wait","init to user ready (ms)",19,68.9,2.24
+"cold","rust wait","init to user's work done (ms)",19,212.24000000000004,2.24
+"cold","rust wait","agent start to first batch accepted (ms)",19,11.945999999999998,2.24
+"cold","hopper beside","init to user ready (ms)",19,71.85399999999998,2.24
+"cold","hopper beside","init to user's work done (ms)",19,216.06300000000002,2.24
+"cold","hopper beside","agent start to first batch accepted (ms)",19,15.435000000000002,2.24
+"cold","hopper wait","init to user ready (ms)",19,71.90299999999999,2.06
+"cold","hopper wait","init to user's work done (ms)",19,215.39499999999998,2.06
+"cold","hopper wait","agent start to first batch accepted (ms)",19,13.715000000000003,2.06
+"cold","idle beside","init to user ready (ms)",19,71.559,2.06
+"cold","idle beside","init to user's work done (ms)",19,212.04099999999997,2.06
+"cold","idle beside","agent start to first batch accepted (ms)",19,16.163999999999987,2.06
+"cold","idle wait","init to user ready (ms)",19,74.464,2.06
+"cold","idle wait","init to user's work done (ms)",19,214.80100000000002,2.06
+"cold","idle wait","agent start to first batch accepted (ms)",19,13.325000000000017,2.06
+"cold","hopper run","init to user ready (ms)",19,67.45800000000003,2.06
+"cold","hopper run","init to user's work done (ms)",19,209.92500000000004,2.06
+"cold","idle run","init to user ready (ms)",19,71.69300000000001,2.06
+"cold","idle run","init to user's work done (ms)",19,214.559,2.06
+"cold","none","init to user ready (ms)",19,67.42700000000002,2.06
+"cold","none","init to user's work done (ms)",19,207.59000000000003,2.06
+"cold","rust wait","init to user ready (ms)",20,67.071,2.06
+"cold","rust wait","init to user's work done (ms)",20,206.66000000000003,2.06
+"cold","rust wait","agent start to first batch accepted (ms)",20,11.990000000000009,2.06
+"cold","hopper beside","init to user ready (ms)",20,77.071,2.13
+"cold","hopper beside","init to user's work done (ms)",20,217.174,2.13
+"cold","hopper beside","agent start to first batch accepted (ms)",20,16.080000000000013,2.13
+"cold","hopper wait","init to user ready (ms)",20,73.87799999999999,2.13
+"cold","hopper wait","init to user's work done (ms)",20,212.61599999999999,2.13
+"cold","hopper wait","agent start to first batch accepted (ms)",20,13.302000000000021,2.13
+"cold","idle beside","init to user ready (ms)",20,76.61800000000002,2.13
+"cold","idle beside","init to user's work done (ms)",20,218.98300000000003,2.13
+"cold","idle beside","agent start to first batch accepted (ms)",20,17.168000000000006,2.13
+"cold","idle wait","init to user ready (ms)",20,78.27199999999999,1.96
+"cold","idle wait","init to user's work done (ms)",20,217.29899999999998,1.96
+"cold","idle wait","agent start to first batch accepted (ms)",20,13.281000000000006,1.96
+"cold","hopper run","init to user ready (ms)",20,74.67899999999997,1.96
+"cold","hopper run","init to user's work done (ms)",20,214.98,1.96
+"cold","idle run","init to user ready (ms)",20,73.906,1.96
+"cold","idle run","init to user's work done (ms)",20,217.04200000000003,1.96
+"cold","none","init to user ready (ms)",20,65.90700000000001,1.97
+"cold","none","init to user's work done (ms)",20,207.101,1.97
+"cold","rust beside","init to user ready (ms)",20,73.60999999999999,1.97
+"cold","rust beside","init to user's work done (ms)",20,215.074,1.97
+"cold","rust beside","agent start to first batch accepted (ms)",20,33.643,1.97
+"cold","hopper beside","init to user ready (ms)",21,71.84299999999999,1.97
+"cold","hopper beside","init to user's work done (ms)",21,212.78599999999997,1.97
+"cold","hopper beside","agent start to first batch accepted (ms)",21,16.145999999999987,1.97
+"cold","hopper wait","init to user ready (ms)",21,73.059,1.97
+"cold","hopper wait","init to user's work done (ms)",21,210.97000000000003,1.97
+"cold","hopper wait","agent start to first batch accepted (ms)",21,13.719999999999999,1.97
+"cold","idle beside","init to user ready (ms)",21,81.412,1.89
+"cold","idle beside","init to user's work done (ms)",21,222.99500000000003,1.89
+"cold","idle beside","agent start to first batch accepted (ms)",21,15.974999999999994,1.89
+"cold","idle wait","init to user ready (ms)",21,74.33500000000001,1.89
+"cold","idle wait","init to user's work done (ms)",21,216.62199999999999,1.89
+"cold","idle wait","agent start to first batch accepted (ms)",21,13.590000000000003,1.89
+"cold","hopper run","init to user ready (ms)",21,72.244,1.89
+"cold","hopper run","init to user's work done (ms)",21,210.92399999999998,1.89
+"cold","idle run","init to user ready (ms)",21,68.52700000000002,1.82
+"cold","idle run","init to user's work done (ms)",21,208.048,1.82
+"cold","none","init to user ready (ms)",21,65.00199999999998,1.82
+"cold","none","init to user's work done (ms)",21,205.449,1.82
+"cold","rust beside","init to user ready (ms)",21,66.119,1.82
+"cold","rust beside","init to user's work done (ms)",21,206.13299999999998,1.82
+"cold","rust beside","agent start to first batch accepted (ms)",21,51.23600000000002,1.82
+"cold","rust wait","init to user ready (ms)",21,74.458,1.99
+"cold","rust wait","init to user's work done (ms)",21,216.539,1.99
+"cold","rust wait","agent start to first batch accepted (ms)",21,12.105999999999995,1.99
+"cold","hopper wait","init to user ready (ms)",22,72.89500000000001,1.99
+"cold","hopper wait","init to user's work done (ms)",22,214.07,1.99
+"cold","hopper wait","agent start to first batch accepted (ms)",22,13.615000000000009,1.99
+"cold","idle beside","init to user ready (ms)",22,73.21600000000001,1.99
+"cold","idle beside","init to user's work done (ms)",22,213.076,1.99
+"cold","idle beside","agent start to first batch accepted (ms)",22,15.730999999999995,1.99
+"cold","idle wait","init to user ready (ms)",22,70.40299999999999,1.99
+"cold","idle wait","init to user's work done (ms)",22,211.022,1.99
+"cold","idle wait","agent start to first batch accepted (ms)",22,13.274999999999977,1.99
+"cold","hopper run","init to user ready (ms)",22,69.36099999999999,1.91
+"cold","hopper run","init to user's work done (ms)",22,209.01199999999997,1.91
+"cold","idle run","init to user ready (ms)",22,69.14099999999999,1.91
+"cold","idle run","init to user's work done (ms)",22,207.67999999999998,1.91
+"cold","none","init to user ready (ms)",22,70.32999999999998,1.91
+"cold","none","init to user's work done (ms)",22,211.116,1.91
+"cold","rust beside","init to user ready (ms)",22,73.994,1.84
+"cold","rust beside","init to user's work done (ms)",22,216.97899999999998,1.84
+"cold","rust beside","agent start to first batch accepted (ms)",22,41.039000000000016,1.84
+"cold","rust wait","init to user ready (ms)",22,73.666,1.84
+"cold","rust wait","init to user's work done (ms)",22,214.50900000000001,1.84
+"cold","rust wait","agent start to first batch accepted (ms)",22,11.834000000000003,1.84
+"cold","hopper beside","init to user ready (ms)",22,69.53800000000001,1.84
+"cold","hopper beside","init to user's work done (ms)",22,209.79899999999998,1.84
+"cold","hopper beside","agent start to first batch accepted (ms)",22,15.901999999999987,1.84
+"cold","idle beside","init to user ready (ms)",23,76.469,1.77
+"cold","idle beside","init to user's work done (ms)",23,226.031,1.77
+"cold","idle beside","agent start to first batch accepted (ms)",23,16.188999999999993,1.77
+"cold","idle wait","init to user ready (ms)",23,80.45599999999999,1.77
+"cold","idle wait","init to user's work done (ms)",23,226.57399999999998,1.77
+"cold","idle wait","agent start to first batch accepted (ms)",23,13.604000000000013,1.77
+"cold","hopper run","init to user ready (ms)",23,73.976,1.77
+"cold","hopper run","init to user's work done (ms)",23,214.14200000000002,1.77
+"cold","idle run","init to user ready (ms)",23,75.05700000000002,1.79
+"cold","idle run","init to user's work done (ms)",23,223.05500000000004,1.79
+"cold","none","init to user ready (ms)",23,69.45400000000001,1.79
+"cold","none","init to user's work done (ms)",23,214.98499999999999,1.79
+"cold","rust beside","init to user ready (ms)",23,76.31200000000001,1.79
+"cold","rust beside","init to user's work done (ms)",23,219.139,1.79
+"cold","rust beside","agent start to first batch accepted (ms)",23,25.397999999999996,1.79
+"cold","rust wait","init to user ready (ms)",23,72.23400000000001,1.79
+"cold","rust wait","init to user's work done (ms)",23,212.44400000000002,1.79
+"cold","rust wait","agent start to first batch accepted (ms)",23,11.85499999999999,1.79
+"cold","hopper beside","init to user ready (ms)",23,74.13,1.97
+"cold","hopper beside","init to user's work done (ms)",23,222.547,1.97
+"cold","hopper beside","agent start to first batch accepted (ms)",23,15.459000000000003,1.97
+"cold","hopper wait","init to user ready (ms)",23,73.41300000000001,1.97
+"cold","hopper wait","init to user's work done (ms)",23,215.16,1.97
+"cold","hopper wait","agent start to first batch accepted (ms)",23,13.376999999999981,1.97
+"cold","idle wait","init to user ready (ms)",24,73.11600000000001,1.97
+"cold","idle wait","init to user's work done (ms)",24,213.52599999999998,1.97
+"cold","idle wait","agent start to first batch accepted (ms)",24,14.028999999999996,1.97
+"cold","hopper run","init to user ready (ms)",24,69.922,1.89
+"cold","hopper run","init to user's work done (ms)",24,209.274,1.89
+"cold","idle run","init to user ready (ms)",24,70.773,1.89
+"cold","idle run","init to user's work done (ms)",24,211.77,1.89
+"cold","none","init to user ready (ms)",24,66.23599999999999,1.89
+"cold","none","init to user's work done (ms)",24,205.75300000000001,1.89
+"cold","rust beside","init to user ready (ms)",24,68.363,2.06
+"cold","rust beside","init to user's work done (ms)",24,209.09900000000002,2.06
+"cold","rust beside","agent start to first batch accepted (ms)",24,37.417,2.06
+"cold","rust wait","init to user ready (ms)",24,71.809,2.06
+"cold","rust wait","init to user's work done (ms)",24,212.853,2.06
+"cold","rust wait","agent start to first batch accepted (ms)",24,11.831000000000017,2.06
+"cold","hopper beside","init to user ready (ms)",24,72.862,2.06
+"cold","hopper beside","init to user's work done (ms)",24,216.76100000000002,2.06
+"cold","hopper beside","agent start to first batch accepted (ms)",24,17.286999999999978,2.06
+"cold","hopper wait","init to user ready (ms)",24,72.44199999999998,2.06
+"cold","hopper wait","init to user's work done (ms)",24,216.915,2.06
+"cold","hopper wait","agent start to first batch accepted (ms)",24,13.625,2.06
+"cold","idle beside","init to user ready (ms)",24,69.62200000000001,1.97
+"cold","idle beside","init to user's work done (ms)",24,212.151,1.97
+"cold","idle beside","agent start to first batch accepted (ms)",24,16.30600000000001,1.97
+"cold","hopper run","init to user ready (ms)",25,72.42500000000001,1.97
+"cold","hopper run","init to user's work done (ms)",25,219.70100000000002,1.97
+"cold","idle run","init to user ready (ms)",25,71.136,1.97
+"cold","idle run","init to user's work done (ms)",25,215.51699999999997,1.97
+"cold","none","init to user ready (ms)",25,64.31599999999997,1.98
+"cold","none","init to user's work done (ms)",25,206.9,1.98
+"cold","rust beside","init to user ready (ms)",25,81.869,1.98
+"cold","rust beside","init to user's work done (ms)",25,228.791,1.98
+"cold","rust beside","agent start to first batch accepted (ms)",25,58.36099999999999,1.98
+"cold","rust wait","init to user ready (ms)",25,77.60900000000001,1.98
+"cold","rust wait","init to user's work done (ms)",25,222.51000000000002,1.98
+"cold","rust wait","agent start to first batch accepted (ms)",25,11.712999999999994,1.98
+"cold","hopper beside","init to user ready (ms)",25,71.929,1.90
+"cold","hopper beside","init to user's work done (ms)",25,218.381,1.90
+"cold","hopper beside","agent start to first batch accepted (ms)",25,16.311000000000007,1.90
+"cold","hopper wait","init to user ready (ms)",25,73.005,1.90
+"cold","hopper wait","init to user's work done (ms)",25,214.28099999999998,1.90
+"cold","hopper wait","agent start to first batch accepted (ms)",25,13.363,1.90
+"cold","idle beside","init to user ready (ms)",25,76.422,1.90
+"cold","idle beside","init to user's work done (ms)",25,224.60500000000002,1.90
+"cold","idle beside","agent start to first batch accepted (ms)",25,16.887,1.90
+"cold","idle wait","init to user ready (ms)",25,74.49199999999999,2.07
+"cold","idle wait","init to user's work done (ms)",25,221.12699999999998,2.07
+"cold","idle wait","agent start to first batch accepted (ms)",25,13.688000000000017,2.07
+"restore","hopper","restore to first batch (ms)",1,10.921,2.78
+"restore","idle","restore to first batch (ms)",1,11.217,2.78
+"restore","rust","restore to first batch (ms)",1,9.588,2.78
+"restore","idle","restore to first batch (ms)",2,12.413,2.80
+"restore","rust","restore to first batch (ms)",2,10.656,2.80
+"restore","hopper","restore to first batch (ms)",2,12.273,2.80
+"restore","rust","restore to first batch (ms)",3,11.524,2.80
+"restore","hopper","restore to first batch (ms)",3,11.627,2.80
+"restore","idle","restore to first batch (ms)",3,11.255,2.80
+"restore","hopper","restore to first batch (ms)",4,11.656,2.80
+"restore","idle","restore to first batch (ms)",4,12.782,2.80
+"restore","rust","restore to first batch (ms)",4,9.703,2.80
+"restore","idle","restore to first batch (ms)",5,12.617,2.80
+"restore","rust","restore to first batch (ms)",5,9.338,2.80
+"restore","hopper","restore to first batch (ms)",5,11.229,2.80
+"restore","rust","restore to first batch (ms)",6,10.45,2.80
+"restore","hopper","restore to first batch (ms)",6,12.26,2.80
+"restore","idle","restore to first batch (ms)",6,11.393,2.80
+"restore","hopper","restore to first batch (ms)",7,13.931,2.66
+"restore","idle","restore to first batch (ms)",7,11.69,2.66
+"restore","rust","restore to first batch (ms)",7,10.59,2.66
+"restore","idle","restore to first batch (ms)",8,12.574,2.66
+"restore","rust","restore to first batch (ms)",8,10.25,2.66
+"restore","hopper","restore to first batch (ms)",8,12.317,2.66
+"restore","rust","restore to first batch (ms)",9,11.862,2.66
+"restore","hopper","restore to first batch (ms)",9,11.464,2.66
+"restore","idle","restore to first batch (ms)",9,12.022,2.66
+"restore","hopper","restore to first batch (ms)",10,13.198,2.66
+"restore","idle","restore to first batch (ms)",10,11.281,2.66
+"restore","rust","restore to first batch (ms)",10,11.442,2.66
+"restore","idle","restore to first batch (ms)",11,11.867,2.66
+"restore","rust","restore to first batch (ms)",11,9.508,2.66
+"restore","hopper","restore to first batch (ms)",11,11.873,2.66
+"restore","rust","restore to first batch (ms)",12,9.582,2.52
+"restore","hopper","restore to first batch (ms)",12,12.077,2.52
+"restore","idle","restore to first batch (ms)",12,11.847,2.52
+"restore","hopper","restore to first batch (ms)",13,10.96,2.52
+"restore","idle","restore to first batch (ms)",13,13.673,2.52
+"restore","rust","restore to first batch (ms)",13,9.3,2.52
+"restore","idle","restore to first batch (ms)",14,11.202,2.52
+"restore","rust","restore to first batch (ms)",14,9.948,2.52
+"restore","hopper","restore to first batch (ms)",14,13.634,2.52
+"restore","rust","restore to first batch (ms)",15,9.424,2.52
+"restore","hopper","restore to first batch (ms)",15,11.421,2.52
+"restore","idle","restore to first batch (ms)",15,12.359,2.52
+"restore","hopper","restore to first batch (ms)",16,11.775,2.52
+"restore","idle","restore to first batch (ms)",16,12.284,2.52
+"restore","rust","restore to first batch (ms)",16,10.379,2.52
+"restore","idle","restore to first batch (ms)",17,12.33,2.64
+"restore","rust","restore to first batch (ms)",17,11.437,2.64
+"restore","hopper","restore to first batch (ms)",17,13.435,2.64
+"restore","rust","restore to first batch (ms)",18,10.504,2.64
+"restore","hopper","restore to first batch (ms)",18,11.652,2.64
+"restore","idle","restore to first batch (ms)",18,11.232,2.64
+"restore","hopper","restore to first batch (ms)",19,11.283,2.64
+"restore","idle","restore to first batch (ms)",19,12.051,2.64
+"restore","rust","restore to first batch (ms)",19,9.52,2.64
+"restore","idle","restore to first batch (ms)",20,12.031,2.64
+"restore","rust","restore to first batch (ms)",20,9.607,2.64
+"restore","hopper","restore to first batch (ms)",20,11.111,2.64
+"restore","rust","restore to first batch (ms)",21,9.793,2.64
+"restore","hopper","restore to first batch (ms)",21,12.496,2.64
+"restore","idle","restore to first batch (ms)",21,11.272,2.67
+"restore","hopper","restore to first batch (ms)",22,11.095,2.67
+"restore","idle","restore to first batch (ms)",22,11.345,2.67
+"restore","rust","restore to first batch (ms)",22,11.215,2.67
+"restore","idle","restore to first batch (ms)",23,10.716,2.67
+"restore","rust","restore to first batch (ms)",23,9.617,2.67
+"restore","hopper","restore to first batch (ms)",23,11.21,2.67
+"restore","rust","restore to first batch (ms)",24,10.182,2.67
+"restore","hopper","restore to first batch (ms)",24,12.202,2.67
+"restore","idle","restore to first batch (ms)",24,10.985,2.67
+"restore","hopper","restore to first batch (ms)",25,12.61,2.67
+"restore","idle","restore to first batch (ms)",25,11.531,2.67
+"restore","rust","restore to first batch (ms)",25,10.919,2.67
+"idle","hopper","PSS (kB)",1,1660,0.48
+"idle","hopper","RSS (kB)",1,2140,0.48
+"idle","hopper","private dirty (kB)",1,164,0.48
+"idle","hopper","cgroup memory (kB)",1,2380,0.48
+"idle","hopper","cgroup peak (kB)",1,2440,0.48
+"idle","hopper","CPU for the first 20 s (ms)",1,7.282,0.48
+"idle","hopper","CPU per minute (ms)",1,12.629419881242281,0.48
+"idle","hopper","wake-ups per minute",1,48.19549651448687,0.48
+"idle","idle","PSS (kB)",1,1608,0.48
+"idle","idle","RSS (kB)",1,2124,0.48
+"idle","idle","private dirty (kB)",1,160,0.48
+"idle","idle","cgroup memory (kB)",1,2380,0.48
+"idle","idle","cgroup peak (kB)",1,2440,0.48
+"idle","idle","CPU for the first 20 s (ms)",1,7.406,0.48
+"idle","idle","CPU per minute (ms)",1,9.931732078355706,0.48
+"idle","idle","wake-ups per minute",1,24.795835820889273,0.48
+"idle","rust","PSS (kB)",1,1308,0.48
+"idle","rust","RSS (kB)",1,1312,0.48
+"idle","rust","private dirty (kB)",1,112,0.48
+"idle","rust","cgroup memory (kB)",1,1704,0.48
+"idle","rust","cgroup peak (kB)",1,1944,0.48
+"idle","rust","CPU for the first 20 s (ms)",1,3.836,0.48
+"idle","rust","CPU per minute (ms)",1,7.558404310533854,0.48
+"idle","rust","wake-ups per minute",1,7.998099849775248,0.48
+"idle","idle","PSS (kB)",2,1616,0.14
+"idle","idle","RSS (kB)",2,2120,0.14
+"idle","idle","private dirty (kB)",2,168,0.14
+"idle","idle","cgroup memory (kB)",2,2380,0.14
+"idle","idle","cgroup peak (kB)",2,2448,0.14
+"idle","idle","CPU for the first 20 s (ms)",2,14.481,0.14
+"idle","idle","CPU per minute (ms)",2,10.574929367282138,0.14
+"idle","idle","wake-ups per minute",2,24.197092593580656,0.14
+"idle","rust","PSS (kB)",2,1316,0.14
+"idle","rust","RSS (kB)",2,1320,0.14
+"idle","rust","private dirty (kB)",2,112,0.14
+"idle","rust","cgroup memory (kB)",2,1708,0.14
+"idle","rust","cgroup peak (kB)",2,1944,0.14
+"idle","rust","CPU for the first 20 s (ms)",2,4.023,0.14
+"idle","rust","CPU per minute (ms)",2,6.508485099301138,0.14
+"idle","rust","wake-ups per minute",2,7.998629838148136,0.14
+"idle","hopper","PSS (kB)",2,1628,0.14
+"idle","hopper","RSS (kB)",2,2204,0.14
+"idle","hopper","private dirty (kB)",2,168,0.14
+"idle","hopper","cgroup memory (kB)",2,2380,0.14
+"idle","hopper","cgroup peak (kB)",2,2452,0.14
+"idle","hopper","CPU for the first 20 s (ms)",2,14.326,0.14
+"idle","hopper","CPU per minute (ms)",2,14.737213986761466,0.14
+"idle","hopper","wake-ups per minute",2,48.58949551956577,0.14
+"idle","hopper","PSS (kB)",3,1628,0.43
+"idle","hopper","RSS (kB)",3,2200,0.43
+"idle","hopper","private dirty (kB)",3,172,0.43
+"idle","hopper","cgroup memory (kB)",3,2376,0.43
+"idle","hopper","cgroup peak (kB)",3,2452,0.43
+"idle","hopper","CPU for the first 20 s (ms)",3,14.684,0.43
+"idle","hopper","CPU per minute (ms)",3,12.431013787746977,0.43
+"idle","hopper","wake-ups per minute",3,47.99542010359026,0.43
+"idle","idle","PSS (kB)",3,1604,0.43
+"idle","idle","RSS (kB)",3,2180,0.43
+"idle","idle","private dirty (kB)",3,168,0.43
+"idle","idle","cgroup memory (kB)",3,2380,0.43
+"idle","idle","cgroup peak (kB)",3,2452,0.43
+"idle","idle","CPU for the first 20 s (ms)",3,13.405,0.43
+"idle","idle","CPU per minute (ms)",3,9.854176620384848,0.43
+"idle","idle","wake-ups per minute",3,24.59395175430344,0.43
+"idle","rust","PSS (kB)",3,1304,0.43
+"idle","rust","RSS (kB)",3,1308,0.43
+"idle","rust","private dirty (kB)",3,112,0.43
+"idle","rust","cgroup memory (kB)",3,1708,0.43
+"idle","rust","cgroup peak (kB)",3,1944,0.43
+"idle","rust","CPU for the first 20 s (ms)",3,4.196,0.43
+"idle","rust","CPU per minute (ms)",3,7.139824234404806,0.43
+"idle","rust","wake-ups per minute",3,7.997562850075391,0.43

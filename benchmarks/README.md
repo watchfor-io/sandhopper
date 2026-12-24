@@ -36,49 +36,51 @@ differences of a few milliseconds do. arm64 ran only under emulation. More of th
 
 ## sandhopper itself
 
-Version 0.1.3, the released file, in the same microVMs on 2026-12-24. Next to it, in turns: nothing at all, the small Rust agent from
-above, and sandhopper as it was before two changes (commit 9eb670d). That one ran with the lowest priority the kernel has (`SCHED_IDLE`)
-and did not look at the memory between two reports.
+Version 0.1.4, the released file, in the same microVMs on 2026-12-25. Next to it, in turns: nothing at all, the small Rust agent from
+above, and version 0.1.3, which looked at the memory between two reports half as often.
 
-| Medians | No agent | Small Rust agent | sandhopper 0.1.3 | sandhopper before |
+| Medians | No agent | Small Rust agent | sandhopper 0.1.4 | sandhopper 0.1.3 |
 |---|---|---|---|---|
-| Start to the user's program ready, agent started beside it, ms | 70.7 | 72.0 | 73.7 | 74.1 |
-| The same, started with `sandhopper run -- …`, ms | – | – | 73.9 | 73.2 |
-| Start to the user's program done, beside, ms | 212.2 | 213.0 | 215.5 | 215.8 |
-| The same with `sandhopper run -- …`, ms | – | – | 216.8 | 217.5 |
-| First report accepted, nothing else running, ms | – | 11.9 | 13.7 | 13.7 |
-| First report accepted while the user's program starts, ms | – | 34.0 | **16.2** | 33.4 |
-| Restore from a snapshot to the first report, ms | – | 10.2 | 11.8 | 12.3 |
-| Memory (PSS) after 5 minutes, all processes, kB | – | 1296 | 1604 | 1572 |
-| Memory charged to its group, kB | – | 1708 | 2380 | 2364 |
-| CPU per minute, ms | – | 5.1 | 8.2 | 6.9 |
-| Wake-ups per minute | – | 8 | 25 | 17 |
-| File, kB | – | 1393 | 1649 | 1642 |
+| Start to the user's program ready, agent started beside it, ms | 67.4 | 70.7 | 71.8 | 72.6 |
+| The same, started with `sandhopper run -- …`, ms | – | – | 71.7 | 71.1 |
+| Start to the user's program done, beside, ms | 207.7 | 213.4 | 212.6 | 212.7 |
+| The same with `sandhopper run -- …`, ms | – | – | 212.4 | 212.3 |
+| First report accepted, nothing else running, ms | – | 11.9 | 13.6 | 13.6 |
+| First report accepted while the user's program starts, ms | – | 54.9 | **16.1** | 16.1 |
+| Restore from a snapshot to the first report, ms | – | 10.2 | 11.8 | 11.9 |
+| Memory (PSS) after 5 minutes, all processes, kB | – | 1308 | 1628 | 1608 |
+| Memory charged to its group, kB | – | 1708 | 2380 | 2380 |
+| CPU per minute, ms | – | 7.1 | 12.6 | 9.9 |
+| Wake-ups per minute | – | 8 | 48 | 25 |
+| File, kB | – | 1393 | 1649 | 1649 |
 
 What it says:
 
-- **The higher priority costs the user's program nothing that can be measured,** and the first report comes in half the time. With the lowest
-  priority a sandbox with 100 busy programs on one processor heard nothing from its agent for 77 seconds.
-- **Your program starts 3 to 5 ms later** than without an agent. Single starts differ by more than that: 203 to 219 ms without any agent.
-- **Looking at the memory between the reports costs about 1 ms of CPU a minute,** and 8 wake-ups. That is what the last words cost.
-- **It costs more than the small agent it grew from:** 0.3 MB, 3 ms of CPU a minute. For that it survives a lack of memory, names what was
+- **Your program starts 4 to 6 ms later** than without an agent. Single starts differ by more than that: 205 to 216 ms without any agent.
+- **Looking at the memory more often costs 3 ms of CPU a minute** and 23 wake-ups. That is what it costs to have the last words out in time
+  when memory fills up within seconds.
+- **It costs more than the small agent it grew from:** 0.3 MB, 5 ms of CPU a minute. For that it survives a lack of memory, names what was
   killed, notices copies and gives back exit codes.
+- **Its first report does not wait for the user's program.** Before 0.1.3 it ran with the lowest priority the kernel has (`SCHED_IDLE`), as the
+  small agent does. In the series of 2026-12-24 that took 33.4 ms instead of 16.2, the user's program gained nothing that can be measured, and
+  a sandbox with 100 busy programs on one processor heard nothing from its agent for 77 seconds.
 
 Weak spots:
 
-- CPU times depend on how the machine clocks itself: the same small Rust agent took 2.5 ms a minute in the first series and 5.1 in this one.
+- CPU times depend on how the machine clocks itself: the same small Rust agent took 2.5, 5.1 and 7.1 ms a minute in three series.
   Compare within one table only.
 - 25 starts and 25 restores, but only 3 rounds of 5 minutes for memory and CPU.
-- With 128 MB and a quarter of a processor (10 starts) the user's program was done after 0.9 to 2.6 s, with and without an agent. Nothing can be
-  concluded from that about the time. sandhopper took 1.6 MB there, 1.5 % of the memory.
+- Version 0.1.3 with 128 MB and a quarter of a processor (10 starts): the user's program was done after 0.9 to 2.6 s, with and without an
+  agent. Nothing can be concluded from that about the time. sandhopper took 1.6 MB there, 1.5 % of the memory.
 
-**Repeat it.** [`sandhopper/changes.patch`](sandhopper/changes.patch) turns the harness of the comparison into this one, and
-[`sandhopper/results.csv`](sandhopper/results.csv) has every single value (`hopper` is 0.1.3, `idle` the one before).
+**Repeat it.** [`sandhopper/changes.patch`](sandhopper/changes.patch) turns the harness of the comparison into this one.
+[`sandhopper/results-0.1.4.csv`](sandhopper/results-0.1.4.csv) has every single value (`hopper` is 0.1.4, `idle` is 0.1.3), and
+[`sandhopper/results.csv`](sandhopper/results.csv) those of the day before (`hopper` is 0.1.3, `idle` the one with the lowest priority).
 
 ```sh
 cp -r languages /some/folder/bench-vm; cd /some/folder/bench-vm; patch -p1 < …/benchmarks/sandhopper/changes.patch
 # prepare OUT and run scripts/build.sh as described in languages/README.md, then:
-cp …/dist/0.1.3/sandhopper-linux-amd64 $OUT/bin/hopper; cp another-version $OUT/bin/idle
+cp …/dist/0.1.4/sandhopper-linux-amd64 $OUT/bin/hopper; cp another-version $OUT/bin/idle
 PULL= scripts/image.sh
 export TOKEN=$(WATCHFOR_KEY=wfsk_abcdefghijkl_$(printf 'A%.0s' $(seq 43)) $OUT/bin/hopper token)   # a made-up key
 scripts/vm.sh cold -runs 25; scripts/vm.sh restore -runs 25; scripts/vm.sh idle -runs 3; scripts/vm.sh small -runs 10

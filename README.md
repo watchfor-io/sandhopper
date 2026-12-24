@@ -122,13 +122,13 @@ The first report goes out at once, the second after 5 seconds, then one every 15
 
 ## What it costs the sandbox
 
-Version 0.1.3 in a Firecracker microVM with one processor and 512 MB, medians:
+Version 0.1.4 in a Firecracker microVM with one processor and 512 MB, medians:
 
 | | |
 | --- | --- |
 | Memory, all of its processes | 1.6 MB |
-| CPU, with a report every 15 seconds | 8 ms per minute, 0.014 % of one processor |
-| Your program starts later by | 3 to 5 ms |
+| CPU, with a report every 15 seconds | 13 ms per minute, 0.02 % of one processor |
+| Your program starts later by | 4 to 6 ms |
 | First report accepted after the start | 14 to 16 ms |
 | Back after a restore from a snapshot | 12 ms |
 | File | 1.6 MB, static |
