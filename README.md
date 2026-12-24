@@ -1,7 +1,8 @@
 # sandhopper
 
-A very small monitoring agent that lives inside a sandbox: a microVM or a
-container that starts in milliseconds, runs somebody's code and is gone.
+The sandbox agent of [WatchFor](https://watchfor.io): a very small monitoring
+agent that lives inside a sandbox, a microVM or a container that starts in
+milliseconds, runs somebody's code and is gone.
 
 Named after the sandhopper, a tiny animal that lives in the sand and jumps.
 
