@@ -59,6 +59,14 @@ seconds and compare the result with earlier runs. It never starts by itself:
 sandboxes are billed by the second, and a test slows down the work in them.
 It will not be part of the agent's own file if that makes the agent heavier.
 
+## Benchmarks
+
+Two comparisons will live in [`benchmarks/`](benchmarks/), each with the
+scripts to repeat it:
+
+- **Languages:** the same agent in Go, C, Rust and Zig.
+- **Sandbox providers:** the speed test, run the same way at each of them.
+
 ## Not decided yet
 
 - Language and build
