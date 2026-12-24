@@ -1,4 +1,11 @@
-# sandhopper
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logos/sandhopper-logo-horizontal-dark-background.svg">
+    <img src="brand/logos/sandhopper-logo-horizontal-primary.svg" alt="sandhopper" width="440">
+  </picture>
+</h1>
+
+<p align="center"><b>Keep your sandboxes in check.</b></p>
 
 The sandbox agent of [WatchFor](https://watchfor.io): a very small monitoring
 agent that lives inside a sandbox, a microVM or a container that starts in
@@ -66,6 +73,12 @@ scripts to repeat it:
 
 - **Languages:** the same agent in Go, C, Rust and Zig.
 - **Sandbox providers:** the speed test, run the same way at each of them.
+
+## Brand
+
+Logos, icons and favicons are in [`brand/`](brand/), with notes on which one
+goes where. Teal `#00B79C`, navy `#0B1429`, white. Small text on white takes
+the darker teal `#007A68`: the logo's own teal is too light to read there.
 
 ## Not decided yet
 

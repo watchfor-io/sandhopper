@@ -1,0 +1,314 @@
+{
+  "product": "Sandhopper",
+  "wordmark": "sandhopper",
+  "parent_product": "WatchFor",
+  "description": "Sandbox monitoring agent for failures, stuck executions, latency and performance.",
+  "colors": {
+    "accent_teal": "#00B79C",
+    "navy": "#0B1429",
+    "white": "#FFFFFF",
+    "teal_text_on_white": "#007A68"
+  },
+  "recommended": {
+    "horizontal_light": "logos/sandhopper-logo-horizontal-primary.svg",
+    "horizontal_dark": "logos/sandhopper-logo-horizontal-dark-background.svg",
+    "icon": "icons/sandhopper-icon-square-teal.svg",
+    "avatar": "icons/sandhopper-icon-badge-dark-512x512.png",
+    "favicon": "favicons/sandhopper-favicon.svg",
+    "favicon_legacy": "favicons/sandhopper-favicon.ico",
+    "apple_touch_icon": "favicons/sandhopper-favicon-180x180.png",
+    "link_preview": "social/sandhopper-social-1280x640.png"
+  },
+  "assets": [
+    {
+      "path": "favicons/sandhopper-favicon-16x16.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 16,
+      "height_px": 16
+    },
+    {
+      "path": "favicons/sandhopper-favicon-180x180.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 180,
+      "height_px": 180
+    },
+    {
+      "path": "favicons/sandhopper-favicon-192x192.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 192,
+      "height_px": 192
+    },
+    {
+      "path": "favicons/sandhopper-favicon-32x32.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 32,
+      "height_px": 32
+    },
+    {
+      "path": "favicons/sandhopper-favicon-48x48.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 48,
+      "height_px": 48
+    },
+    {
+      "path": "favicons/sandhopper-favicon-512x512.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 512,
+      "height_px": 512
+    },
+    {
+      "path": "favicons/sandhopper-favicon-64x64.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 64,
+      "height_px": 64
+    },
+    {
+      "path": "favicons/sandhopper-favicon-96x96.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 96,
+      "height_px": 96
+    },
+    {
+      "path": "favicons/sandhopper-favicon.ico",
+      "format": "ico",
+      "transparent_background": true,
+      "sizes_px": [
+        [
+          16,
+          16
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ]
+      ]
+    },
+    {
+      "path": "favicons/sandhopper-favicon.svg",
+      "format": "svg",
+      "transparent_background": true,
+      "viewBox": "0 0 16 16",
+      "note": "Optically simplified mark for small browser tabs"
+    },
+    {
+      "path": "icons/sandhopper-icon-badge-dark-1024x1024.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 1024,
+      "height_px": 1024
+    },
+    {
+      "path": "icons/sandhopper-icon-badge-dark-128x128.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 128,
+      "height_px": 128
+    },
+    {
+      "path": "icons/sandhopper-icon-badge-dark-256x256.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 256,
+      "height_px": 256
+    },
+    {
+      "path": "icons/sandhopper-icon-badge-dark-512x512.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 512,
+      "height_px": 512
+    },
+    {
+      "path": "icons/sandhopper-icon-badge-dark.svg",
+      "format": "svg",
+      "transparent_background": true,
+      "viewBox": "0 0 640 640"
+    },
+    {
+      "path": "icons/sandhopper-icon-mark-teal.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 1024,
+      "height_px": 715
+    },
+    {
+      "path": "icons/sandhopper-icon-mark-teal.svg",
+      "format": "svg",
+      "transparent_background": true,
+      "viewBox": "115 175 530 370"
+    },
+    {
+      "path": "icons/sandhopper-icon-square-navy-1024x1024.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 1024,
+      "height_px": 1024
+    },
+    {
+      "path": "icons/sandhopper-icon-square-navy-128x128.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 128,
+      "height_px": 128
+    },
+    {
+      "path": "icons/sandhopper-icon-square-navy-256x256.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 256,
+      "height_px": 256
+    },
+    {
+      "path": "icons/sandhopper-icon-square-navy-512x512.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 512,
+      "height_px": 512
+    },
+    {
+      "path": "icons/sandhopper-icon-square-navy.svg",
+      "format": "svg",
+      "transparent_background": true,
+      "viewBox": "75 55 610 610"
+    },
+    {
+      "path": "icons/sandhopper-icon-square-teal-1024x1024.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 1024,
+      "height_px": 1024
+    },
+    {
+      "path": "icons/sandhopper-icon-square-teal-128x128.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 128,
+      "height_px": 128
+    },
+    {
+      "path": "icons/sandhopper-icon-square-teal-256x256.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 256,
+      "height_px": 256
+    },
+    {
+      "path": "icons/sandhopper-icon-square-teal-512x512.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 512,
+      "height_px": 512
+    },
+    {
+      "path": "icons/sandhopper-icon-square-teal.svg",
+      "format": "svg",
+      "transparent_background": true,
+      "viewBox": "75 55 610 610"
+    },
+    {
+      "path": "icons/sandhopper-icon-square-white-1024x1024.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 1024,
+      "height_px": 1024
+    },
+    {
+      "path": "icons/sandhopper-icon-square-white-128x128.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 128,
+      "height_px": 128
+    },
+    {
+      "path": "icons/sandhopper-icon-square-white-256x256.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 256,
+      "height_px": 256
+    },
+    {
+      "path": "icons/sandhopper-icon-square-white-512x512.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 512,
+      "height_px": 512
+    },
+    {
+      "path": "icons/sandhopper-icon-square-white.svg",
+      "format": "svg",
+      "transparent_background": true,
+      "viewBox": "75 55 610 610"
+    },
+    {
+      "path": "logos/sandhopper-logo-horizontal-dark-background.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 2000,
+      "height_px": 426
+    },
+    {
+      "path": "logos/sandhopper-logo-horizontal-dark-background.svg",
+      "format": "svg",
+      "transparent_background": true,
+      "viewBox": "90 150 1995 425"
+    },
+    {
+      "path": "logos/sandhopper-logo-horizontal-monochrome-navy.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 2000,
+      "height_px": 426
+    },
+    {
+      "path": "logos/sandhopper-logo-horizontal-monochrome-navy.svg",
+      "format": "svg",
+      "transparent_background": true,
+      "viewBox": "90 150 1995 425"
+    },
+    {
+      "path": "logos/sandhopper-logo-horizontal-monochrome-white.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 2000,
+      "height_px": 426
+    },
+    {
+      "path": "logos/sandhopper-logo-horizontal-monochrome-white.svg",
+      "format": "svg",
+      "transparent_background": true,
+      "viewBox": "90 150 1995 425"
+    },
+    {
+      "path": "logos/sandhopper-logo-horizontal-primary.png",
+      "format": "png",
+      "transparent_background": true,
+      "width_px": 2000,
+      "height_px": 426
+    },
+    {
+      "path": "logos/sandhopper-logo-horizontal-primary.svg",
+      "format": "svg",
+      "transparent_background": true,
+      "viewBox": "90 150 1995 425"
+    },
+    {
+      "path": "social/sandhopper-social-1280x640.png",
+      "format": "png",
+      "transparent_background": false,
+      "width_px": 1280,
+      "height_px": 640
+    }
+  ]
+}
