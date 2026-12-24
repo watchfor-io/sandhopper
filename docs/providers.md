@@ -45,7 +45,9 @@ def sandbox_token(sandbox_id: str, days: int = 7) -> str:
 
 **For one command, use `sandhopper run -- command`.** Then the report also says how the command ended.
 
-<a id="last-words"></a>**Last words.** When memory in use reaches 90 % of the limit, a report goes out at once. Some providers take the whole sandbox away when its memory is full, the agent included. Then this report is the last one and says why it went silent. It needs a known limit, and can come too late if the memory fills up within 5 seconds.
+<a id="last-words"></a>**Last words.** When memory in use reaches 90 % of the limit, or would be full within 3 seconds at its present pace, a report goes out at once. Some providers take the whole sandbox away when its memory is full, the agent included. Then this report is the last one and says why it went silent. It needs a known limit, and can come too late if the memory fills up within 3 seconds.
+
+**In containers, make it the entrypoint.** Only the first process of a container is told that it is being stopped; all others are killed with it. As `sandhopper run -- command` the agent is that process and says goodbye. Started next to your program it cannot, and a stop at a moment when memory is nearly full looks like running out of it.
 
 **Not sure whether it works?** Run `sandhopper check` in the sandbox. It says what is missing and what to do.
 

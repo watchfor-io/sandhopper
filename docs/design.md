@@ -49,17 +49,19 @@ The agent does not make itself harder to kill, and does not make the command eas
 
 Sometimes nobody is left to tell. If `memory.oom.group` is 1, the kernel kills everything in the container at once; Kubernetes sets that by default on nodes with cgroup v2 ([how to change it](providers.md#kubernetes)). Modal takes the whole sandbox away when its memory is full. So when memory in use reaches 90 % of the limit, the agent sends a report at once, with the event `mem_high` and the sample of that moment. If the sandbox then goes silent, its last report says why. It is told again only after memory was below 80 %.
 
+A program can fill the last part faster than a report travels. So the agent tells it earlier, from 50 % on, if at its present pace the memory would be full within 3 seconds. That is a guess about the future: it is told at most once a minute, and a report with less in use takes it back.
+
 `climb.rs` decides when to look. Between two samples it reads one or two files that are open already, about 20 microseconds with waking up:
 
 | Memory | Next look |
 |---|---|
-| calm, much room | after 5 seconds |
-| calm, less than a quarter of the limit left until 90 % | sooner, down to 1 second |
+| calm, nearly empty | after 1.8 seconds |
+| calm, from about 40 % in use | after 1 second |
 | growing | after half of the time that is left until 90 %, down to 0.25 seconds |
 | high already | after 5 seconds, to see when it is low again |
 | limit not known | never |
 
-It does not use the kernel's pressure alarms: gVisor has none, and with them the agent would need two ways to do one thing. A program that fills the memory in less than about 5 seconds can be faster than the next look. Then the kill is all there is to report, where somebody is left to do it.
+It does not use the kernel's pressure alarms: gVisor has none, and with them the agent would need two ways to do one thing. A program that fills the memory in less than about 3 seconds can be faster than the next look and the report. Then the kill is all there is to report, where somebody is left to do it. Tried with containers of 256 MB that are killed whole, three for every pace: told in time at 20, 40 and 80 MB per second, never at 160.
 
 An event waits until 5 seconds after the last report, so that a storm of them is one request. This one waits 1 second, but not twice within 15 seconds.
 

@@ -246,7 +246,7 @@ impl Agent<'_> {
             self.climb.lose_sight();
             return false;
         };
-        self.climb.would_tell(used) || self.climb.seen(now, used, limit)
+        self.climb.would_tell(now, used) || self.climb.seen(now, used, limit)
     }
 
     /// One interval after the last one. The server may change the interval at any time.

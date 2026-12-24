@@ -97,7 +97,7 @@ One object per moment, `t` in unix seconds, every other field optional. **What c
 | `k` | When |
 |---|---|
 | `oom_kill` | the kernel killed something for memory; `n` how many, `who` if it can be known |
-| `mem_high` | memory in use reached 90 % of the real limit: sent at once, because some providers take the whole sandbox away when it is full. Once, until it was below 80 % again; never where the limit is unknown |
+| `mem_high` | memory in use reached 90 % of the real limit, or at least 50 % and will be full within 3 seconds at this pace: sent at once, because some providers take the whole sandbox away when it is full. Once, until it was below 80 % again; never where the limit is unknown |
 | `disk_full` | less than 1 % or 50 MB free on a writable disk (once until it has 5 % free again) |
 | `restore` | the sandbox was paused, moved or copied; `n` = seconds it was away |
 | `clock` | the clock jumped without a restore; `n` = seconds |

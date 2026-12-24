@@ -16,7 +16,7 @@ Named after the sandhopper, a tiny animal that lives in the sand and jumps.
 When a sandbox slows down or dies, sandhopper tells you why: out of memory and which program it was, held
 back by the CPU limit, disk full, a command that failed. One file, less than 2 MB of memory, no open port.
 
-> **Status:** version 0.1.3, young. Tried in real sandboxes at E2B, Daytona, Modal and Vercel and in
+> **Status:** version 0.1.4, young. Tried in real sandboxes at E2B, Daytona, Modal and Vercel and in
 > containers with Podman. What was not tried yet says so in [docs/providers.md](docs/providers.md).
 
 ## Quick start
@@ -34,7 +34,7 @@ nothing else needed. To see whether it works:
 
 ```
 $ sandhopper check
-sandhopper 0.1.3
+sandhopper 0.1.4
 
   Sandbox      Modal, run-1
   Region       us-east
@@ -109,7 +109,7 @@ Measured against the limits of the sandbox, not of the machine under it. What ca
 | Seen in the sandbox | Likely cause | What helps |
 | --- | --- | --- |
 | A program was killed for memory, and which | too little memory | more memory, or a look at that program |
-| Memory at 90 % of the limit, told at once | the same, about to happen | the same, while there is still time |
+| Memory at 90 % of the limit or about to be full, told at once | the same, about to happen | the same, while there is still time |
 | CPU time cut off by the limit | the CPU limit | more CPUs, or fewer workers |
 | Work waits for CPU, no limit reached | too many processes at once | fewer workers |
 | CPU taken by the machine below | a busy machine at the provider | another size or region |
@@ -175,9 +175,12 @@ Threats and answers one by one: [docs/design.md](docs/design.md#security).
 ## Known limits
 
 - If a whole container is killed at once, which is what Kubernetes asks for by default and what Modal does, nothing inside can
-  say so afterwards. What is left is the report from before, at 90 % of the memory. It can be missing if the memory filled up within 5 seconds.
+  say so afterwards. What is left is the report from before, sent when memory was
+  nearly full or about to be. It can be missing if the memory filled up within 3 seconds.
 - When writing files fills a small container that has swap, the kernel can kill every process in it within milliseconds, and then
   nobody is left to report either.
+- A container stopped by hand looks the same, if sandhopper was started next to its main program and memory was nearly full just
+  then. As the entrypoint, `sandhopper run -- command`, it hears the stop and says goodbye.
 - At Modal the limits have to be stated.
 - At Daytona no report gets out on tiers 1 and 2.
 - The name of a killed program is missing if it grew so fast that no sample ever saw it. The kill itself is reported.
