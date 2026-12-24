@@ -1,0 +1,43 @@
+9231 4551 0:90 / / rw,relatime - overlay overlay rw,lowerdir=/x,upperdir=/x,workdir=/x,nouserxattr
+8595 9231 0:23 / /sys rw,nosuid,nodev,noexec,relatime - sysfs sysfs rw
+8594 8595 0:30 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup rw,nsdelegate,memory_recursiveprot
+9232 9231 0:81 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw
+9237 9231 0:103 / /dev rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755,uid=951968,gid=951968,inode64
+9238 9237 0:77 / /dev/mqueue rw,nosuid,nodev,noexec,relatime - mqueue mqueue rw
+9239 9237 0:109 / /dev/pts rw,nosuid,noexec,relatime - devpts devpts rw,gid=951973,mode=620,ptmxmode=666
+9240 9237 0:187 / /dev/shm rw,nosuid,nodev,noexec,relatime - tmpfs shm rw,size=65536k,uid=951968,gid=951968,inode64
+9244 8595 0:68 /sys/devices/virtual /sys/devices/virtual rw,nosuid,nodev,relatime - fuse sysboxfs rw,user_id=0,group_id=0,default_permissions,allow_other
+9245 8595 0:68 /sys/kernel /sys/kernel rw,nosuid,nodev,relatime - fuse sysboxfs rw,user_id=0,group_id=0,default_permissions,allow_other
+9246 8595 0:68 /sys/module/nf_conntrack/parameters /sys/module/nf_conntrack/parameters rw,nosuid,nodev,relatime - fuse sysboxfs rw,user_id=0,group_id=0,default_permissions,allow_other
+9247 9232 0:68 /proc/swaps /proc/swaps rw,nosuid,nodev,relatime - fuse sysboxfs rw,user_id=0,group_id=0,default_permissions,allow_other
+9257 9232 0:68 /proc/sys /proc/sys rw,nosuid,nodev,relatime - fuse sysboxfs rw,user_id=0,group_id=0,default_permissions,allow_other
+9381 9232 0:68 /proc/uptime /proc/uptime rw,nosuid,nodev,relatime - fuse sysboxfs rw,user_id=0,group_id=0,default_permissions,allow_other
+9397 9237 0:5 /null /dev/kmsg rw,nosuid,relatime - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9400 9237 252:0 /sysbox/devices/0000000000000000000000000000000000000000000000000000000000000000/dev/net/tun /dev/net/tun rw,relatime master:498 - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9402 9231 252:0 /docker/containers/0000000000000000000000000000000000000000000000000000000000000000/hostname /etc/hostname rw,relatime,idmapped - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9403 9231 252:0 /docker/containers/0000000000000000000000000000000000000000000000000000000000000000/hosts /etc/hosts rw,relatime,idmapped - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9404 9231 252:0 /docker/containers/0000000000000000000000000000000000000000000000000000000000000000/resolv.conf /etc/resolv.conf rw,relatime,idmapped - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9405 9231 8:1 /opt/daytona-runner/.tmp/binaries/daemon-amd64.gen-e8a28a81468e /usr/local/bin/daytona ro,relatime,idmapped - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+9407 9231 8:1 /opt/daytona-runner/.tmp/binaries/daytona-computer-use.gen-2db3e21feddd /usr/local/lib/daytona-computer-use ro,relatime,idmapped - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+9408 9231 252:0 /sysbox/buildkit/0000000000000000000000000000000000000000000000000000000000000000 /var/lib/buildkit rw,relatime,idmapped - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9409 9231 252:0 /sysbox/containerd/0000000000000000000000000000000000000000000000000000000000000000 /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs rw,relatime,idmapped - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9410 9231 252:0 /sysbox/docker/0000000000000000000000000000000000000000000000000000000000000000 /var/lib/docker rw,relatime,idmapped - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9411 9231 252:0 /sysbox/rancher-k3s/0000000000000000000000000000000000000000000000000000000000000000 /var/lib/rancher/k3s rw,relatime,idmapped - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9412 9231 252:0 /sysbox/rancher-rke2/0000000000000000000000000000000000000000000000000000000000000000 /var/lib/rancher/rke2 rw,relatime,idmapped - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9416 9231 252:0 /sysbox/kubelet/0000000000000000000000000000000000000000000000000000000000000000 /var/lib/kubelet rw,relatime,idmapped - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9417 9231 252:0 /sysbox/k0s/0000000000000000000000000000000000000000000000000000000000000000 /var/lib/k0s rw,relatime,idmapped - xfs /dev/mapper/mpatha rw,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+9418 9231 8:1 /usr/src/linux-headers-6.8.0-1068-oracle /usr/src/linux-headers-6.8.0-1068-oracle ro,relatime,idmapped - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+9419 9231 8:1 /usr/src/linux-oracle-headers-6.8.0-1068 /usr/src/linux-oracle-headers-6.8.0-1068 ro,relatime,idmapped - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+9420 9231 8:1 /usr/lib/modules/6.8.0-1068-oracle /usr/lib/modules/6.8.0-1068-oracle ro,relatime,idmapped - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30
+9241 9237 0:5 /autofs /dev/autofs rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9242 9237 0:5 /bsg/0:0:1:1 /dev/bsg/0:0:1:1 rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9401 9237 0:5 /bsg/10:0:0:0 /dev/bsg/10:0:0:0 rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9421 9237 0:5 /bsg/10:0:0:2 /dev/bsg/10:0:0:2 rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9422 9237 0:5 /bsg/11:0:0:0 /dev/bsg/11:0:0:0 rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9423 9237 0:5 /bsg/11:0:0:2 /dev/bsg/11:0:0:2 rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9424 9237 0:5 /bsg/7:0:0:0 /dev/bsg/7:0:0:0 rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9426 9237 0:5 /bsg/7:0:0:2 /dev/bsg/7:0:0:2 rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9427 9237 0:5 /bsg/8:0:0:0 /dev/bsg/8:0:0:0 rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9428 9237 0:5 /bsg/8:0:0:2 /dev/bsg/8:0:0:2 rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+9429 9237 0:5 /bsg/9:0:0:0 /dev/bsg/9:0:0:0 rw,nosuid,relatime master:2 - devtmpfs udev rw,size=98877056k,nr_inodes=24719264,mode=755,inode64
+6278 9257 0:242 / /proc/sys/fs/binfmt_misc rw,nosuid,nodev,noexec,relatime - binfmt_misc binfmt_misc rw

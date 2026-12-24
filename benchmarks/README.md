@@ -1,12 +1,111 @@
 # Benchmarks
 
-No results yet: the language comparison is being measured.
+## Why Rust
 
-Rules for everything that lands here:
+Before sandhopper there were four small agents that do the same: read the kernel's counters and send them over TLS every 15 seconds.
+One each in Go, C, Rust and Zig, tested with the same tests and measured in the same microVMs. All of it is in [`languages/`](languages/):
+the four agents, the tests, the scripts, every single value.
 
-- **Repeatable.** The script, the exact versions and the machine are next to
-  the numbers.
-- **The same work.** Every contender does the same thing and is checked for it
-  before it is timed.
+Medians; the best is bold where the difference is more than noise.
+
+| | Go | C | Rust | Zig |
+|---|---|---|---|---|
+| Passed every test | yes | yes | yes | **no**: its TLS library accepted a forged certificate |
+| Memory (PSS) after 5 minutes, kB | 6208 | 660 | 1320 | **612** |
+| First report accepted after the start, ms | 15.0 | 13.0 | **12.0** | 12.3 |
+| Delay added to the start of the user's work, ms | 5.4 | 1.1 | 1.5 | 0.7 |
+| Back after a restore from a snapshot, ms | 11.3 | 11.1 | **9.4** | 10.9 |
+| CPU per minute, ms | 3.6 | 2.4 | 2.5 | **2.1** |
+| File, kB | 4702 | **344** | 1393 | 416 |
+| Memory safety checked by the compiler | yes | no | yes | no |
+
+**Rust**, because it is as fast as the fastest, needs a fifth of Go's memory, and an agent that reads what untrusted programs write should not
+depend on every length being right. C saves another 0.7 MB and pays for it with exactly that care.
+
+### What would change the choice
+
+- **Nobody wants to look after Rust.** Then Go: 5 MB more is 1 % of a sandbox with 512 MB.
+- **Sandboxes of 32 MB or less, or thousands on one machine.** Then the 0.7 MB may matter.
+- **Zig fixes the check of certificates and reaches 1.0.** Then measure again.
+- **Post-quantum key exchange becomes a requirement.** Go has it now. Rust would need another crypto library, and new numbers.
+
+### How far to trust it
+
+One desktop machine with a normal desktop running, and the server on the same machine. Memory, sizes and tests do not suffer from that,
+differences of a few milliseconds do. arm64 ran only under emulation. More of this in [`languages/README.md`](languages/README.md).
+
+## sandhopper itself
+
+Version 0.1.3, the released file, in the same microVMs on 2026-12-24. Next to it, in turns: nothing at all, the small Rust agent from
+above, and sandhopper as it was before two changes (commit 9eb670d). That one ran with the lowest priority the kernel has (`SCHED_IDLE`)
+and did not look at the memory between two reports.
+
+| Medians | No agent | Small Rust agent | sandhopper 0.1.3 | sandhopper before |
+|---|---|---|---|---|
+| Start to the user's program ready, agent started beside it, ms | 70.7 | 72.0 | 73.7 | 74.1 |
+| The same, started with `sandhopper run -- …`, ms | – | – | 73.9 | 73.2 |
+| Start to the user's program done, beside, ms | 212.2 | 213.0 | 215.5 | 215.8 |
+| The same with `sandhopper run -- …`, ms | – | – | 216.8 | 217.5 |
+| First report accepted, nothing else running, ms | – | 11.9 | 13.7 | 13.7 |
+| First report accepted while the user's program starts, ms | – | 34.0 | **16.2** | 33.4 |
+| Restore from a snapshot to the first report, ms | – | 10.2 | 11.8 | 12.3 |
+| Memory (PSS) after 5 minutes, all processes, kB | – | 1296 | 1604 | 1572 |
+| Memory charged to its group, kB | – | 1708 | 2380 | 2364 |
+| CPU per minute, ms | – | 5.1 | 8.2 | 6.9 |
+| Wake-ups per minute | – | 8 | 25 | 17 |
+| File, kB | – | 1393 | 1649 | 1642 |
+
+What it says:
+
+- **The higher priority costs the user's program nothing that can be measured,** and the first report comes in half the time. With the lowest
+  priority a sandbox with 100 busy programs on one processor heard nothing from its agent for 77 seconds.
+- **Your program starts 3 to 5 ms later** than without an agent. Single starts differ by more than that: 203 to 219 ms without any agent.
+- **Looking at the memory between the reports costs about 1 ms of CPU a minute,** and 8 wake-ups. That is what the last words cost.
+- **It costs more than the small agent it grew from:** 0.3 MB, 3 ms of CPU a minute. For that it survives a lack of memory, names what was
+  killed, notices copies and gives back exit codes.
+
+Weak spots:
+
+- CPU times depend on how the machine clocks itself: the same small Rust agent took 2.5 ms a minute in the first series and 5.1 in this one.
+  Compare within one table only.
+- 25 starts and 25 restores, but only 3 rounds of 5 minutes for memory and CPU.
+- With 128 MB and a quarter of a processor (10 starts) the user's program was done after 0.9 to 2.6 s, with and without an agent. Nothing can be
+  concluded from that about the time. sandhopper took 1.6 MB there, 1.5 % of the memory.
+
+**Repeat it.** [`sandhopper/changes.patch`](sandhopper/changes.patch) turns the harness of the comparison into this one, and
+[`sandhopper/results.csv`](sandhopper/results.csv) has every single value (`hopper` is 0.1.3, `idle` the one before).
+
+```sh
+cp -r languages /some/folder/bench-vm; cd /some/folder/bench-vm; patch -p1 < …/benchmarks/sandhopper/changes.patch
+# prepare OUT and run scripts/build.sh as described in languages/README.md, then:
+cp …/dist/0.1.3/sandhopper-linux-amd64 $OUT/bin/hopper; cp another-version $OUT/bin/idle
+PULL= scripts/image.sh
+export TOKEN=$(WATCHFOR_KEY=wfsk_abcdefghijkl_$(printf 'A%.0s' $(seq 43)) $OUT/bin/hopper token)   # a made-up key
+scripts/vm.sh cold -runs 25; scripts/vm.sh restore -runs 25; scripts/vm.sh idle -runs 3; scripts/vm.sh small -runs 10
+```
+
+## When memory runs out
+
+`tests/container/memory.py 20` on the released file: six programs that run out of memory in different ways, with 64, 128 and 512 MB, with and
+without 64 MB of swap, beside the agent and under `run`, each 20 times. Fine means: the exit code came back and the kill was reported.
+
+| Program | Fine | Named |
+|---|---|---|
+| doubles a string | 240 of 240 | 240 |
+| grows by up to 60 MB a second | 240 of 240 | 240 |
+| takes everything at once, after a second | 240 of 240 | 49 |
+| the same, started by a program that was started by another | 240 of 240 | 53 |
+| takes everything at once, at the start | 240 of 240 | 150 |
+| fills the disk cache first | **215 of 240** | 162 |
+
+- All 25 failures had swap. In the 3 that were looked at in the kernel's log, the kernel had killed every process in the container, the first
+  one included.
+- A name needs a sample in which the program was large. One that takes everything within a fraction of a second is killed before that, so
+  only the kill itself is reported.
+
+## Rules for everything that lands here
+
+- **Repeatable.** The script, the exact versions and the machine are next to the numbers.
+- **The same work.** Every contender does the same thing and is checked for it before it is timed.
 - **Median and spread,** never the best run alone.
 - **The weak spots too.** What did not work, and what was not measured.

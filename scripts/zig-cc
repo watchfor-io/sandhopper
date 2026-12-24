@@ -1,0 +1,11 @@
+#!/bin/sh
+# zig as the C compiler for ring. The cc crate names targets as clang does (x86_64-unknown-linux-musl), zig without "unknown".
+target=
+for word in "$@"; do
+	shift
+	case $word in
+	--target=*) target=$(echo "${word#--target=}" | sed 's/-unknown//') ;;
+	*) set -- "$@" "$word" ;;
+	esac
+done
+exec zig cc ${target:+-target "$target"} "$@"

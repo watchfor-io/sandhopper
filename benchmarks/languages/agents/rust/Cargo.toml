@@ -1,0 +1,15 @@
+[package]
+name = "sandboxagent"
+version = "0.0.0"
+edition = "2024"
+
+[dependencies]
+libc = { version = "0.2", default-features = false }
+rustls = { version = "0.23", default-features = false, features = ["std", "ring"] }
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

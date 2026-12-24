@@ -1,0 +1,135 @@
+diff -ruN a/bench/main.go b/bench/main.go
+--- a/bench/main.go
++++ b/bench/main.go
+@@ -17,7 +17,7 @@
+ 
+ var (
+ 	out      = os.Getenv("OUT")
+-	langs    = []string{"go", "c", "rust", "zig"}
++	langs    = []string{"rust", "hopper", "idle"}
+ 	commands = map[string]func([]string){}
+ )
+ 
+diff -ruN a/bench/scenarios.go b/bench/scenarios.go
+--- a/bench/scenarios.go
++++ b/bench/scenarios.go
+@@ -3,6 +3,7 @@
+ // The scenarios in microVMs. All of them are started inside scripts/ns.sh.
+ 
+ import (
++	"encoding/json"
+ 	"flag"
+ 	"fmt"
+ 	"os"
+@@ -47,6 +48,7 @@
+ 	for _, l := range variants() {
+ 		vs = append(vs, variant{"beside", l}, variant{"wait", l})
+ 	}
++	vs = append(vs, variant{"run", "hopper"}, variant{"run", "idle"})
+ 	var t table
+ 	keep := func(run int, v variant, m string, x float64) {
+ 		if run > 0 {
+@@ -60,9 +62,13 @@
+ 	}
+ 	for run := from; run < first+runs; run++ {
+ 		for _, v := range rotate(vs, run) {
+-			m := boot(0, vmOpt{mode: v.mode, agent: v.lang, user: userWork})
++			o := vmOpt{mode: v.mode, agent: v.lang, user: userWork}
++			if v.mode == "run" { // the agent starts the user's work
++				o = vmOpt{user: "/bench/" + v.lang + ",run,--," + userWork, env: []string{"WATCHFOR_URL=https://" + name, "WATCHFOR_TOKEN=" + token, "SSL_CERT_FILE=/bench/ca.pem"}}
++			}
++			m := boot(0, o)
+ 			_, err := m.waitFor("user-worked", 15*time.Second)
+-			if err == nil && v.mode != "none" {
++			if err == nil && v.mode != "none" && v.mode != "run" {
+ 				_, err = m.waitFor("agent-accepted", 15*time.Second)
+ 			}
+ 			if err != nil {
+@@ -71,7 +77,7 @@
+ 				at := func(n string) float64 { x, _ := m.event(n); return x }
+ 				keep(run, v, "init to user ready (ms)", at("user-ready")-at("init"))
+ 				keep(run, v, "init to user's work done (ms)", at("user-worked")-at("init"))
+-				if v.mode != "none" {
++				if v.mode != "none" && v.mode != "run" {
+ 					keep(run, v, "agent start to first batch accepted (ms)", at("agent-accepted")-at("agent-start"))
+ 				}
+ 			}
+@@ -132,7 +138,14 @@
+ 				t.add("restore to first batch (ms) | "+l, ms)
+ 				t.add("restore call itself (ms) | "+l, float64(loaded.Microseconds())/1000)
+ 				h := x.body.Host
+-				if l != "today" && (h.Tags["why"] != "restore" || h.Tags["restored_from"] == "" || ids[l][h.ID]) {
++				if l != "rust" {
++					var b struct{ ID, Why, From string }
++					_ = json.Unmarshal(x.raw, &b)
++					h.ID = b.ID
++					if b.Why != "restore" || b.From == "" || ids[l][b.ID] {
++						fmt.Println("WRONG", run, b)
++					}
++				} else if l != "today" && (h.Tags["why"] != "restore" || h.Tags["restored_from"] == "" || ids[l][h.ID]) {
+ 					fmt.Println("WRONG", l, run, h)
+ 				}
+ 				ids[l][h.ID] = true
+diff -ruN a/bench/vm.go b/bench/vm.go
+--- a/bench/vm.go
++++ b/bench/vm.go
+@@ -22,6 +22,8 @@
+ 
+ const serverAddr = "10.77.0.1:443"
+ 
++var token = os.Getenv("TOKEN")
++
+ type vm struct {
+ 	k      int
+ 	dir    string
+@@ -94,7 +96,7 @@
+ 	args := []string{"console=ttyS0 reboot=k panic=1 pci=off quiet loglevel=1 psi=1 i8042.noaux i8042.nomux i8042.dumbkbd init=/bench/init",
+ 		fmt.Sprintf("ip=172.16.%d.2::172.16.%d.1:255.255.255.0:sandbox:eth0:off", k, k), "MODE=" + o.mode}
+ 	if o.mode != "none" {
+-		args = append(args, "AGENT="+agentCmd(o.agent), "WATCHFOR_URL=https://"+name, "WATCHFOR_TOKEN=made-up-token")
++		args = append(args, "AGENT="+agentCmd(o.agent), "WATCHFOR_URL=https://"+name, "WATCHFOR_TOKEN="+token, "SSL_CERT_FILE=/bench/ca.pem")
+ 	}
+ 	if o.user != "" {
+ 		args = append(args, "USERCMD="+o.user)
+@@ -206,7 +208,7 @@
+ 
+ type cost struct{ pss, rss, dirty, cg, peak, cpuMS, wakeups float64 }
+ 
+-const costCmd = `p=$(cat /run/agent.pid); awk '/^Pss:/{p=$2}/^Rss:/{r=$2}/^Private_Dirty:/{d=$2}END{printf "%d %d %d ",p,r,d}' /proc/$p/smaps_rollup; cat /sys/fs/cgroup/agent/memory.current /sys/fs/cgroup/agent/memory.peak | tr '\n' ' '; awk '/^usage_usec/{printf "%d ",$2}' /sys/fs/cgroup/agent/cpu.stat; cat /proc/$p/task/*/status | awk '/^voluntary_ctxt/{n+=$2}END{print n}'`
++const costCmd = `P=$(cat /sys/fs/cgroup/agent/cgroup.procs); for p in $P; do cat /proc/$p/smaps_rollup; done | awk '/^Pss:/{p+=$2}/^Rss:/{r+=$2}/^Private_Dirty:/{d+=$2}END{printf "%d %d %d ",p,r,d}'; cat /sys/fs/cgroup/agent/memory.current /sys/fs/cgroup/agent/memory.peak | tr '\n' ' '; awk '/^usage_usec/{printf "%d ",$2}' /sys/fs/cgroup/agent/cpu.stat; for p in $P; do cat /proc/$p/task/*/status; done | awk '/^voluntary_ctxt/{n+=$2}END{print n}'`
+ 
+ func (v *vm) cost() (c cost, err error) {
+ 	s, err := v.run(costCmd)
+diff -ruN a/guest/init.c b/guest/init.c
+--- a/guest/init.c
++++ b/guest/init.c
+@@ -72,7 +72,7 @@
+ 	const char *mode = env("MODE", "none"), *agent = env("AGENT", ""), *user = env("USERCMD", "");
+ 	int wait = !strcmp(mode, "wait"), beside = !strcmp(mode, "beside"), log = open("/run/agent.log", O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0644);
+ 	int a = -1, u = -1, accepted = 0, ready = 0, l;
+-	if (wait || beside) { tell("agent-start"); a = start(agent, "/sys/fs/cgroup/agent/cgroup.procs", 0, beside); }
++	if (wait || beside) { tell("agent-start"); a = start(agent, "/sys/fs/cgroup/agent/cgroup.procs", 0, beside && strstr(agent, "rust")); }
+ 	if (*user && !wait) { tell("user-start"); u = start(user, "/sys/fs/cgroup/user/cgroup.procs", 1000, 0); }
+ 	l = vsock(VMADDR_CID_ANY, 1024, 1); tell("up");
+ 	for (;;) {
+@@ -87,7 +87,7 @@
+ 		if (p[1].revents) {
+ 			ssize_t n = read(a, b, 4096); b[n > 0 ? n : 0] = 0;
+ 			if (n <= 0) { close(a); a = -1; tell("agent-end"); } else (void)!write(log, b, n);
+-			if ((strstr(b, "batch accepted") || strstr(b, "batches accepted")) && !accepted) {
++			if ((strstr(b, "batch accepted") || strstr(b, "batches accepted") || strstr(b, "Reporting as")) && !accepted) {
+ 				accepted = 1; tell("agent-accepted");
+ 				if (wait && *user) { tell("user-start"); u = start(user, "/sys/fs/cgroup/user/cgroup.procs", 1000, 0); }
+ 			}
+diff -ruN a/scripts/image.sh b/scripts/image.sh
+--- a/scripts/image.sh
++++ b/scripts/image.sh
+@@ -13,7 +13,7 @@
+ R=$OUT/img/root; rm -rf "$R"; mkdir -p "$R"
+ podman export "$id" | tar -x -C "$R"
+ mkdir -p "$R/bench"
+-cp "$OUT/img/init" guest/user.js "$OUT/bin/go" "$OUT/bin/c" "$OUT/bin/rust" "$OUT/bin/zig" "$R/bench/"
++cp "$OUT/img/init" guest/user.js "$OUT/bin/rust" "$OUT/bin/hopper" "$OUT/bin/idle" "$OUT/pki/ca.pem" "$R/bench/"
+ printf "127.0.0.1 localhost\n10.77.0.1 ingest.lab\n" > "$R/etc/hosts"
+ printf "nameserver 10.77.0.1\n" > "$R/etc/resolv.conf"
+ echo 0123456789abcdef0123456789abcdef > "$R/etc/machine-id"

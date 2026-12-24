@@ -1,0 +1,13 @@
+88 50 254:16 / / rw,noatime - xfs /dev/vdb rw,nouuid,inode64,logbufs=8,logbsize=32k,noquota
+89 88 0:45 / /proc rw,relatime - proc proc rw
+90 88 0:6 / /dev rw,relatime - devtmpfs devtmpfs rw,size=2190200k,nr_inodes=547550,mode=755
+91 90 0:46 / /dev/pts rw,nosuid,noexec,relatime - devpts devpts rw,gid=5,mode=620,ptmxmode=666
+92 90 0:47 / /dev/shm rw,nosuid,nodev,noexec,relatime - tmpfs shm rw
+93 90 0:44 / /dev/mqueue rw,nosuid,nodev,noexec,relatime - mqueue mqueue rw
+94 88 0:20 / /sys rw,nosuid,nodev,noexec,relatime - sysfs sysfs rw
+95 94 0:21 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup rw
+96 88 254:0 /volumes/run/vercel/share /run/vercel/share rw,relatime master:1 - xfs /dev/root rw,inode64,logbufs=8,logbsize=32k,noquota
+97 88 254:0 /run/cell/ca-cert.pem /etc/pki/ca-trust/source/anchors/vercel-proxy-ca.pem ro,relatime - xfs /dev/root rw,inode64,logbufs=8,logbsize=32k,noquota
+98 88 254:0 /run/cell/ca-cert.pem /usr/local/share/ca-certificates/vercel-proxy-ca.crt ro,relatime - xfs /dev/root rw,inode64,logbufs=8,logbsize=32k,noquota
+99 89 0:6 /null /proc/kcore ro,relatime - devtmpfs devtmpfs rw,size=2190200k,nr_inodes=547550,mode=755
+100 89 0:6 /null /proc/keys ro,relatime - devtmpfs devtmpfs rw,size=2190200k,nr_inodes=547550,mode=755

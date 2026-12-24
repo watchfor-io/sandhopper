@@ -1,0 +1,4 @@
+#!/bin/sh
+# zig cc as the C compiler for ring; drops the target triple of the cc crate, which zig spells differently
+for x in "$@"; do shift; case "$x" in --target=*) ;; *) set -- "$@" "$x";; esac; done
+exec zig cc -target aarch64-linux-musl "$@"

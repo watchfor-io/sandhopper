@@ -1,0 +1,83 @@
+{
+  "about": "Tokens of protocol version 1. valid: the key signs these claims, byte for byte, to this token. refused: a server that knows the key must refuse the token, whatever its clock says. The keys are made up.",
+  "valid": [
+    {
+      "name": "the one on the protocol page",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "claims": "{\"s\":\"run-1\",\"e\":1800000000,\"t\":\"python\"}",
+      "token": "wfs1.abcdefghijkl.eyJzIjoicnVuLTEiLCJlIjoxODAwMDAwMDAwLCJ0IjoicHl0aG9uIn0.va8u47Tu_-nMDR9V3TCq6VsxnidYVUOvpYZBf-L1VPA"
+    },
+    {
+      "name": "only the required claim: may report about any sandbox of the monitor",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "claims": "{\"e\":1800000000}",
+      "token": "wfs1.abcdefghijkl.eyJlIjoxODAwMDAwMDAwfQ.L4Yj0ooerF27nonCxtlIBs0RuiH9bWJ94Btr7UPD5Ag"
+    },
+    {
+      "name": "claims in another order, with blanks",
+      "key": "wfsk_0a1b2c3d4e5f_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "claims": "{ \"e\": 1800000000, \"s\": \"sbx_01:eu.west-1\" }",
+      "token": "wfs1.0a1b2c3d4e5f.eyAiZSI6IDE4MDAwMDAwMDAsICJzIjogInNieF8wMTpldS53ZXN0LTEiIH0.zzzGy3eeOKbWlwo2V4K17p-sJGtpUITRXFzLktI4fno"
+    },
+    {
+      "name": "longest sandbox id, 64 characters",
+      "key": "wfsk_0a1b2c3d4e5f_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "claims": "{\"s\":\"a1B2c3D4a1B2c3D4a1B2c3D4a1B2c3D4a1B2c3D4a1B2c3D4a1B2c3D4a1B2c3D4\",\"e\":1800000000}",
+      "token": "wfs1.0a1b2c3d4e5f.eyJzIjoiYTFCMmMzRDRhMUIyYzNENGExQjJjM0Q0YTFCMmMzRDRhMUIyYzNENGExQjJjM0Q0YTFCMmMzRDRhMUIyYzNENCIsImUiOjE4MDAwMDAwMDB9.U6Wy-P5whRlH_XT-cph_N40LQaXhrnN8Hp8bvBtNJFg"
+    },
+    {
+      "name": "template name beyond ASCII and with quotes",
+      "key": "wfsk_0a1b2c3d4e5f_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "claims": "{\"s\":\"run-2\",\"e\":1800000000,\"t\":\"Žąsis \\\"3\\\" 日本\"}",
+      "token": "wfs1.0a1b2c3d4e5f.eyJzIjoicnVuLTIiLCJlIjoxODAwMDAwMDAwLCJ0Ijoixb3EhXNpcyBcIjNcIiDml6XmnKwifQ.DZFRN9aYHTbfElWBp5yzys56yiXkAXsJ7ItA7VXfnG8"
+    },
+    {
+      "name": "a claim that this version does not know is ignored",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "claims": "{\"s\":\"run-3\",\"e\":1800000000,\"x\":{\"later\":[1,2]}}",
+      "token": "wfs1.abcdefghijkl.eyJzIjoicnVuLTMiLCJlIjoxODAwMDAwMDAwLCJ4Ijp7ImxhdGVyIjpbMSwyXX19.76RPJEc27ELPshskPyv360vdz_rc5BAUN9Dy1KeOJh0"
+    }
+  ],
+  "refused": [
+    {
+      "name": "first character of the signature changed",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "token": "wfs1.abcdefghijkl.eyJzIjoicnVuLTEiLCJlIjoxODAwMDAwMDAwLCJ0IjoicHl0aG9uIn0.Ba8u47Tu_-nMDR9V3TCq6VsxnidYVUOvpYZBf-L1VPA"
+    },
+    {
+      "name": "claims changed after signing: another sandbox",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "token": "wfs1.abcdefghijkl.eyJzIjoicnVuLTIiLCJlIjoxODAwMDAwMDAwLCJ0IjoicHl0aG9uIn0.va8u47Tu_-nMDR9V3TCq6VsxnidYVUOvpYZBf-L1VPA"
+    },
+    {
+      "name": "signed with another key under the same id",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "token": "wfs1.abcdefghijkl.eyJzIjoicnVuLTEiLCJlIjoxODAwMDAwMDAwLCJ0IjoicHl0aG9uIn0.Bd8deZ91kr-bQ1GP4dPR1_y_WRdEi0a8ZE6KspBWlts"
+    },
+    {
+      "name": "signed with the key itself and not with its SHA-256",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "token": "wfs1.abcdefghijkl.eyJzIjoicnVuLTEiLCJlIjoxODAwMDAwMDAwLCJ0IjoicHl0aG9uIn0.giFlq-uoG7fCMhyxW_8hprQ7PQ1mPxvbH83l5hebwUQ"
+    },
+    {
+      "name": "no signature",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "token": "wfs1.abcdefghijkl.eyJzIjoicnVuLTEiLCJlIjoxODAwMDAwMDAwLCJ0IjoicHl0aG9uIn0."
+    },
+    {
+      "name": "no expiry",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "token": "wfs1.abcdefghijkl.eyJzIjoicnVuLTEifQ.EVo0DQjSfTpUKb0mc_tgkhXRy-WNVCRUVzN9TmayFeE"
+    },
+    {
+      "name": "sandbox id with a slash",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "token": "wfs1.abcdefghijkl.eyJzIjoicnVuLzEiLCJlIjoxODAwMDAwMDAwfQ.clNhL_RhjpP53QAu288jvOg1JzBRfuyvNO3nQyiyNFo"
+    },
+    {
+      "name": "base64 with padding",
+      "key": "wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "token": "wfs1.abcdefghijkl.eyJzIjoicnVuLTEiLCJlIjoxODAwMDAwMDAwLCJ0IjoicHl0aG9uIn0.va8u47Tu_-nMDR9V3TCq6VsxnidYVUOvpYZBf-L1VPA="
+    }
+  ]
+}
