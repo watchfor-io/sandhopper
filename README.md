@@ -1,0 +1,56 @@
+# sandhopper
+
+A very small monitoring agent that lives inside a sandbox: a microVM or a
+container that starts in milliseconds, runs somebody's code and is gone.
+
+Named after the sandhopper, a tiny animal that lives in the sand and jumps.
+
+> **Status: design.** Nothing to install yet. The language is being chosen by
+> measuring the same agent in Go, C, Rust and Zig: start time, memory, CPU,
+> file size and where it runs.
+
+For servers that stay, use [watchfor-agent](https://github.com/watchfor-io/agent).
+
+## Rules
+
+- **Never in the way.** It starts after the customer's work can start, runs at
+  the lowest priority and never writes to disk.
+- **One file.** No runtime, no libraries, no installer. Linux, x86-64 and arm64.
+- **Outbound HTTPS only.** It opens no port and takes no commands.
+- **Next to code nobody trusts.** Whatever it reads may be hostile, and its
+  token can do one thing: send the numbers of this one sandbox.
+- **Snapshots are normal.** A sandbox restored from a snapshot is a new one:
+  new id, new connection, no rates across the gap.
+
+## What it will report
+
+CPU, memory, disk, network and processes, measured against the limits of the
+sandbox and not of the machine under it, plus every process killed for memory.
+
+## What slows this sandbox down
+
+Numbers alone do not help much, so the agent also collects what is needed to
+name the cause. These are counters the kernel keeps anyway; reading them costs
+the sandbox nothing it would notice.
+
+| Seen in the sandbox | Likely cause | Suggestion |
+| --- | --- | --- |
+| CPU time cut off by the limit | the CPU limit | more CPUs, or fewer workers |
+| Work waits for CPU, no limit reached | too many processes at once | fewer workers |
+| CPU taken by the machine below | a busy machine at the provider | another size or region |
+| Work waits for memory, processes killed | too little memory | more memory, and which process used it |
+| Work waits for disk | slow or full disk | smaller image, cache in memory |
+| Slow lookups and connections | network or a far region | a closer region, a local mirror |
+
+### Speed test, only when asked
+
+A separate command will measure CPU, memory, disk and network for a few
+seconds and compare the result with earlier runs. It never starts by itself:
+sandboxes are billed by the second, and a test slows down the work in them.
+It will not be part of the agent's own file if that makes the agent heavier.
+
+## Not decided yet
+
+- Language and build
+- Tokens for sandboxes that live for seconds, and the server side for them
+- License, and whether the repository becomes public
