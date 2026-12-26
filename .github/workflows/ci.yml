@@ -33,6 +33,11 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
+      - name: Every library is in THIRD-PARTY.txt
+        run: |
+          cargo tree --locked --target x86_64-unknown-linux-musl -e normal --prefix none -f "{p}" |
+            awk '$1 != "sandhopper" { print $1 }' | sort -u |
+            while read -r name; do grep -qw -- "$name" THIRD-PARTY.txt || { echo "missing: $name"; exit 1; }; done
 
   build:
     name: Static files for both architectures

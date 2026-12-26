@@ -196,3 +196,9 @@ For servers that stay, use [watchfor-agent](https://github.com/watchfor-io/agent
 Logos, icons and favicons are in [`brand/`](brand/), with notes on which one
 goes where. Teal `#00B79C`, navy `#0B1429`, white. Small text on white takes
 the darker teal `#007A68`: the logo's own teal is too light to read there.
+
+## License
+
+[Apache 2.0](LICENSE). What others wrote in the file you run is in
+[THIRD-PARTY.txt](THIRD-PARTY.txt). The names WatchFor and sandhopper and the
+logos are not part of the license.

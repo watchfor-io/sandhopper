@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.89"
 description = "The sandbox agent of WatchFor: a very small monitoring agent for sandboxes, microVMs and containers"
 repository = "https://github.com/watchfor-io/sandhopper"
+license = "Apache-2.0"
 publish = false
 
 [lib]
