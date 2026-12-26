@@ -9,6 +9,7 @@ use crate::kernel;
 use crate::net::{Client, Parcel, Timing};
 use crate::post::Post;
 use crate::provider::{self, Provider};
+use crate::reach::Scout;
 use crate::report::{Info, Reporter, Run, State};
 use crate::run::Beside;
 use crate::sample::Event;
@@ -84,6 +85,8 @@ struct Agent<'a> {
     credential: Option<Credential>,
     reporter: Option<Reporter>,
     post: Post,
+    /// Looks whether the addresses can be reached, if there are any.
+    scout: Option<Scout>,
     ears: Ears,
     alarm: Option<File>,
     generation: Option<Generation>,
@@ -120,11 +123,13 @@ const GENERATION: u32 = 1 << 4;
 const LOG: u32 = 1 << 5;
 const ENDING: u32 = 1 << 6;
 const KILL: u32 = 1 << 7;
+const REACH: u32 = 1 << 8;
 
 /// Reports until a signal or the end of the command. The error is a sentence for people.
 pub fn report(settings: Settings, root: &Path, ears: Ears, say: &mut dyn FnMut(&str)) -> Result<(), String> {
     let host = settings.host.clone()?;
     let client = Client::new(host, settings.proxy.clone(), settings.authorities.clone())?;
+    let scout = Scout::new(settings.reach.clone(), client.toward(client.host().clone(), None));
     let post = Post::start(client).map_err(|e| format!("The agent cannot start: {e}."))?;
     let mut collector = Collector::new(root, settings.stated);
     collector.remember(ears.memo);
@@ -150,6 +155,7 @@ pub fn report(settings: Settings, root: &Path, ears: Ears, say: &mut dyn FnMut(&
         credential: None,
         reporter: None,
         post,
+        scout,
         ears,
         alarm: sys::clock_alarm().ok(),
         generation: Generation::open(Path::new("/dev/vmclock0")),
@@ -234,6 +240,17 @@ impl Agent<'_> {
             let limit = self.closing.map_or(ONE_REQUEST, |until| until.saturating_sub(now));
             self.post.send(Parcel { token: credential.secret.clone(), body: request.body.into_bytes(), time_at: request.time_at, limit });
         }
+        // The first report is on its way by now: nothing comes before that.
+        if self.closing.is_none()
+            && let Some(scout) = &mut self.scout
+            && scout.due().is_some_and(|at| now + A_LITTLE >= at)
+        {
+            if self.collector.files().ask_again() {
+                scout.start(now);
+            } else {
+                scout.put_off(now + AGAIN_WHEN_FULL);
+            }
+        }
     }
 
     /// Looks at the memory if it is time to. A sample is worth it if it has just become high.
@@ -291,6 +308,7 @@ impl Agent<'_> {
         if let Some(reporter) = self.reporter.as_ref().filter(|_| self.closing.is_none()) {
             next = next.min(self.next_sample(reporter)).min(self.early.first().copied().unwrap_or(Duration::MAX));
             next = next.min(self.climb.next().unwrap_or(Duration::MAX));
+            next = next.min(self.scout.as_ref().and_then(Scout::due).unwrap_or(Duration::MAX));
         }
         if let Some(reporter) = self.reporter.as_ref().filter(|r| !self.post.busy() && !r.ended()) {
             next = next.min(reporter.due().max(self.hold_until));
@@ -323,6 +341,7 @@ impl Agent<'_> {
             (log.map(AsFd::as_fd), For::Reading),
             (ending.map(AsFd::as_fd), For::Reading),
             (killed.map(AsFd::as_fd), For::Reading),
+            (self.scout.as_ref().map(Scout::bell), For::Reading),
         ];
         let at_most = until.saturating_sub(now);
         if self.alarm.as_ref().is_some_and(|alarm| sys::arm_clock_alarm(alarm, at_most)) {
@@ -384,6 +403,13 @@ impl Agent<'_> {
                 }
             }
             self.tell();
+        }
+        if ready & REACH != 0
+            && let Some(scout) = &mut self.scout
+            && let Some((look, news)) = scout.take(now, self.last.unix())
+            && let Some(reporter) = &mut self.reporter
+        {
+            reporter.add_reach(look, news, now);
         }
         if ready & ENDING != 0 {
             let run = self.ears.ending.take().map(Beside::ending);
@@ -452,6 +478,7 @@ impl Agent<'_> {
         self.provider = provider;
         self.post.start_over();
         self.collector.forget();
+        self.scout.iter_mut().for_each(Scout::start_over);
         self.timing = Timing::default();
         if let Ok(Some(credential)) = self.settings.credential() {
             self.credential = Some(credential);

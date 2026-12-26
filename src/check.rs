@@ -5,6 +5,7 @@ use crate::collect::Collector;
 use crate::identity::Identity;
 use crate::net::{Answer, Cause, Client, DEFAULT_URL, Parcel, Stage, Timing, Trouble};
 use crate::provider::{self, Provider};
+use crate::reach;
 use crate::report::{Info, Reporter, Run};
 use crate::sample::{Event, Sample};
 use crate::settings::{Credential, Settings, Source};
@@ -106,6 +107,7 @@ pub fn check(settings: Settings, running: bool, page: &Page) -> bool {
     match visit.report(&mut client, &credential, errand, &mut timing) {
         Ok((answer, id)) if (200..300).contains(&answer.status) => {
             page.good("WatchFor", &format!("took a report in {}", text::milliseconds(timing.push.unwrap_or(0.0))));
+            show_addresses(&visit.settings, &client, page);
             page.sum(true, &format!("It works. This sandbox reports as {}.", called(&visit.settings.name, &id)));
             if let Some(address) = &answer.page {
                 page.hint(&format!("See it at:             {address}"));
@@ -123,6 +125,17 @@ pub fn check(settings: Settings, running: bool, page: &Page) -> bool {
             page.bad("WatchFor", &trouble.words(&host));
             page.sum(false, &advice(&trouble, &host));
             false
+        }
+    }
+}
+
+/// Whether the addresses of `WATCHFOR_REACH` can be reached.
+fn show_addresses(settings: &Settings, client: &Client, page: &Page) {
+    for (i, found) in reach::look(&settings.reach, client).iter().enumerate() {
+        let name = if i == 0 { "Addresses" } else { "" };
+        match &found.result {
+            Ok(ms) => page.good(name, &format!("{}, {}", found.address, text::milliseconds(f64::from(*ms)))),
+            Err(trouble) => page.bad(name, &trouble.words(&found.address)),
         }
     }
 }

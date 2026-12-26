@@ -17,6 +17,7 @@ sandhopper run -- X   keeper ─┬ X                    (started first)
 | **Keeper** | Sleeps. Passes signals on, collects dead children, starts the agent again if the kernel killed it for memory. With `run` it also starts the command and gives back its exit code | `keeper.rs`, `run.rs` |
 | **Agent, main thread** | Waits, measures, decides what to send and when | `agent.rs`, `collect.rs`, `report.rs` |
 | **Agent, second thread** | Owns the one connection. A name lookup or a dead network can hold it up; measuring goes on | `post.rs`, `net.rs` |
+| **Agent, threads for a moment** | Only with `WATCHFOR_REACH`: one for each address while it is looked at, 8 seconds at most. None is started while memory is full | `reach.rs` |
 
 `report.rs` has no clock, no network and no files. It is told the time and the answers, so every rule about waiting, repeating and dropping is tested without waiting.
 
@@ -28,7 +29,7 @@ The command of `run` is started before the agent does anything. Its input, outpu
 - It never writes to disk. Only `sandhopper test` does, because somebody asked, and it removes its file.
 - Memory is bounded: 120 samples and 32 events at most, files of at most 64 KB, at most 2,000 processes, answers of at most 64 KB. When the server is away for long, the oldest samples go first.
 - One connection, kept open. In between, the agent sleeps until the next planned moment.
-- What the kernel does not count anyway, it does not measure. Nothing is probed, traced or started.
+- What the kernel does not count anyway, it does not measure. Nothing is traced or started, and nothing is probed but the addresses somebody named in `WATCHFOR_REACH`.
 
 ## When memory runs out
 
@@ -97,6 +98,7 @@ After it: a new connection, certificate authorities and token read again, a new 
 | Somebody listens or answers instead of the server | TLS 1.3 only, certificates checked against the system's authorities, or a built-in list if there is none. No switch turns that off, and `http://` is refused |
 | A hostile answer | Size, time, headers and JSON are bounded. The only things taken from it are the seconds until the next report, a reason from a fixed list, and for `check` one https address |
 | The server is taken over | There is no command in the protocol, and nothing in the agent that would run one. It has no way to update itself |
+| `WATCHFOR_REACH` names an address it should not | The sandbox connects, as any program in it could, and says nothing there but the greeting of TLS. The server is told whether that worked, never what was answered |
 | Hostile names and files | Parsers take bytes, have no way to panic on them, and are tested with broken input. Only names of processes are sent, never arguments, environment or contents of files |
 | Something connects to the agent | It listens on nothing |
 | Somebody uses it to get rights | It needs none, runs as whoever starts it, and is not setuid |

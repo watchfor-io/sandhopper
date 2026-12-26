@@ -40,6 +40,7 @@ Settings, all from the environment:
   WATCHFOR_ID                      id of this sandbox, if the provider's own does not fit
   WATCHFOR_NAME, WATCHFOR_TEMPLATE names to show
   WATCHFOR_TAGS                    team=agents,env=prod
+  WATCHFOR_REACH                   github.com,db.internal:5432: can the sandbox reach these? 10 at most
   WATCHFOR_EVERY                   seconds between reports, if WatchFor's choice is too often
   WATCHFOR_MEMORY_MB, WATCHFOR_CPUS  the real size, where the provider hides it
   WATCHFOR_URL                     another server, https only

@@ -31,6 +31,11 @@ const BUILT_IN: &[u8] = include_bytes!("roots.pem");
 /// Most bytes read from one file of authorities. The usual ones have 220 KB.
 const MOST: u64 = 2 << 20;
 
+/// Whether this system has authorities of its own. Without them only the certificates of `WatchFor` can be judged.
+pub fn on_this_system() -> bool {
+    SYSTEM.iter().any(|path| Path::new(path).exists())
+}
+
 /// Checks a server's certificate against the authorities of this system.
 #[derive(Debug)]
 pub struct Trust {

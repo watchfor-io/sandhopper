@@ -3,6 +3,7 @@
 use crate::files;
 use crate::limits::Stated;
 use crate::net::{DEFAULT_URL, Host, Proxy};
+use crate::reach::{self, Goal};
 use crate::sys;
 use crate::text;
 use crate::token::{self, Kind, Secret};
@@ -29,6 +30,8 @@ pub struct Settings {
     pub template: Option<String>,
     /// `WATCHFOR_TAGS`
     pub tags: Vec<(String, String)>,
+    /// `WATCHFOR_REACH`: can the sandbox reach these?
+    pub reach: Vec<Goal>,
     /// `WATCHFOR_URL`
     pub host: Result<Host, &'static str>,
     /// `HTTPS_PROXY`, unless `NO_PROXY` excludes the server.
@@ -120,13 +123,14 @@ impl Settings {
         }
         let every = every.map(|s| s.min(SLOWEST));
         let tags = get("WATCHFOR_TAGS").map(|t| read_tags(&t, &mut problems)).unwrap_or_default();
+        let reach = get("WATCHFOR_REACH").map(|list| read_addresses(&list, &mut problems)).unwrap_or_default();
         let url = get("WATCHFOR_URL");
         let host = Host::from_url(url.as_deref().unwrap_or(DEFAULT_URL));
         let either = |lower: &str, upper: &str| get(lower).or_else(|| get(upper));
-        let proxy = host
-            .as_ref()
-            .ok()
-            .and_then(|host| Proxy::from_variables(either("https_proxy", "HTTPS_PROXY").as_deref(), either("no_proxy", "NO_PROXY").as_deref(), host));
+        let (through, without) = (either("https_proxy", "HTTPS_PROXY"), either("no_proxy", "NO_PROXY"));
+        let proxy_to = |host: &Host| Proxy::from_variables(through.as_deref(), without.as_deref(), host);
+        let proxy = host.as_ref().ok().and_then(proxy_to);
+        let reach = reach.into_iter().map(|(host, tls)| Goal { proxy: proxy_to(&host), host, tls }).collect();
         Self {
             token: token.filter(|t| !t.is_empty()),
             token_file: path("WATCHFOR_TOKEN_FILE").unwrap_or_else(|| TOKEN_FILE.into()),
@@ -134,6 +138,7 @@ impl Settings {
             name: text("WATCHFOR_NAME").unwrap_or_default(),
             template: text("WATCHFOR_TEMPLATE"),
             tags,
+            reach,
             host,
             proxy,
             every,
@@ -161,6 +166,27 @@ fn read_token_file(path: &Path) -> Option<Secret> {
     }
     let raw = zeroize::Zeroizing::new(files::read(path, 2 * token::LONGEST as u64)?);
     Some(Secret::new(&raw)).filter(|s| !s.is_empty())
+}
+
+/// Reads `github.com,db.internal:5432`.
+fn read_addresses(list: &str, problems: &mut Vec<String>) -> Vec<(Host, bool)> {
+    let mut hosts: Vec<(Host, bool)> = Vec::new();
+    for part in list.split(|c: char| c == ',' || c.is_whitespace()).filter(|p| !p.is_empty()) {
+        let Some(address) = Host::from_address(part) else {
+            // Not said which one: somebody may have put a password into it.
+            problems.push("WATCHFOR_REACH looks like github.com,db.internal:5432. A part that is not a host is ignored.".into());
+            continue;
+        };
+        if hosts.iter().any(|(host, _)| *host == address.0) {
+            continue;
+        }
+        if hosts.len() == reach::MOST {
+            problems.push(format!("WATCHFOR_REACH has more than {} addresses. The rest is ignored.", reach::MOST));
+            break;
+        }
+        hosts.push(address);
+    }
+    hosts
 }
 
 /// Reads `team=agents,env=prod`.
@@ -237,6 +263,23 @@ mod tests {
         assert_eq!(settings(&[("WATCHFOR_TAGS", "=x,y,z=")]).problems.len(), 1);
         let slow = settings(&[("WATCHFOR_EVERY", "3600")]);
         assert_eq!((slow.every, slow.problems.len()), (Some(300), 1));
+    }
+
+    #[test]
+    fn addresses() {
+        let labels = |s: &Settings| s.reach.iter().map(|g| g.host.label()).collect::<Vec<_>>();
+        let s = settings(&[
+            ("WATCHFOR_REACH", "github.com, https://api.openai.com/v1\ndb.internal:5432,GitHub.com,,me:secret@host"),
+            ("HTTPS_PROXY", "http://proxy:3128"),
+            ("NO_PROXY", ".internal"),
+        ]);
+        assert_eq!(labels(&s), ["github.com", "api.openai.com", "db.internal:5432"]);
+        assert_eq!(s.reach.iter().map(|g| g.proxy.is_some()).collect::<Vec<_>>(), [true, true, false]);
+        assert_eq!(s.problems.len(), 1);
+        assert!(!s.problems[0].contains("secret"));
+        let many = (0..15).map(|i| format!("h{i}.example")).collect::<Vec<_>>().join(",");
+        let s = settings(&[("WATCHFOR_REACH", &many)]);
+        assert_eq!((s.reach.len(), s.problems.len()), (10, 1), "{:?}", s.problems);
     }
 
     #[test]

@@ -24,6 +24,7 @@ pub mod lock;
 pub mod net;
 pub mod post;
 pub mod provider;
+pub mod reach;
 pub mod report;
 pub mod run;
 pub mod sample;

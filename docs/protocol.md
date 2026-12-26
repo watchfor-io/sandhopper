@@ -53,7 +53,11 @@ Test vector: key `wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`
   },
   "samples": [{"t": 1766588000, "cpu": 41.2, "mem_used": 61440000, "mem_total": 496017408}],
   "events": [{"t": 1766587990, "k": "oom_kill", "n": 1, "who": "python3"}],
-  "run": {"name": "pytest", "code": 1, "ms": 34567}
+  "run": {"name": "pytest", "code": 1, "ms": 34567},
+  "reach": {"t": 1766587999, "list": [
+    {"a": "github.com", "ms": 23},
+    {"a": "db.internal:5432", "at": "connect", "no": "silent", "since": 1766587994}
+  ]}
 }
 ```
 
@@ -66,6 +70,8 @@ Test vector: key `wfsk_abcdefghijkl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`
 - **every**: seconds between this agent's reports as they really are, after the server's `every` and the agent's own setting, 1 to 300. The server waits by it before it calls the sandbox silent.
 - **info** goes with `start` and `restore`, and again with every 20th request. All strings are cut to 64 characters, at most 16 tags.
 - **run**: only from `sandhopper run -- command`, once, when the command has ended. `code`, or `signal` when it was killed.
+
+- **reach**: what the sandbox saw of the addresses in `WATCHFOR_REACH`, at most 10, with the first report after each look. `t` is when it looked. An address is a host in small letters, with its port unless that is 443. `ms` until the connection stood, or `at` (`lookup`, `connect`, `tls`), `no` (`no_address`, `refused`, `silent`, `cut`, `no_way`, `certificate`, `proxy`, `other`) and `since` when. A new boot forgets what was seen before.
 
 ### Samples
 

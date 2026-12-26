@@ -7,7 +7,7 @@ use crate::http::{self, Body, Head};
 use crate::sys::{self, Clock, For};
 use crate::text;
 use crate::token;
-use crate::trust::Trust;
+use crate::trust::{self, Trust};
 use rustls::crypto::ring;
 use rustls::pki_types::ServerName;
 use rustls::{AlertDescription, CertificateError, ClientConfig, ClientConnection, Error as TlsError, Stream};
@@ -65,6 +65,25 @@ impl Host {
             _ => return None,
         };
         fine.then(|| Self { name: name.to_owned(), port })
+    }
+
+    /// Reads an address to look at: `github.com`, `db.internal:5432`, or a web address, of which only host and port
+    /// count. The flag tells whether it speaks TLS: with `https://`, or on port 443.
+    pub fn from_address(text: &str) -> Option<(Self, bool)> {
+        let text = text.trim();
+        let (rest, port, tls) = match text.split_once("://") {
+            Some((scheme, rest)) if scheme.eq_ignore_ascii_case("https") => (rest, 443, true),
+            Some((scheme, rest)) if scheme.eq_ignore_ascii_case("http") => (rest, 80, false),
+            Some(_) => return None,
+            None => (text, 443, false),
+        };
+        let host = Self::parse(rest.split(['/', '?', '#']).next().unwrap_or(rest), port)?;
+        Some((Self { name: host.name.to_ascii_lowercase(), port: host.port }, tls || host.port == 443))
+    }
+
+    /// Host and port for people; port 443 goes without saying.
+    pub fn label(&self) -> String {
+        self.header()
     }
 
     /// As in a `Host` header.
@@ -193,6 +212,31 @@ pub struct Trouble {
 }
 
 impl Trouble {
+    /// Nobody answered in time.
+    pub fn silent() -> Self {
+        Self { stage: Stage::Lookup, cause: Cause::Silent }
+    }
+
+    /// Where and what, as in a report.
+    pub fn codes(&self) -> (&'static str, &'static str) {
+        let at = match self.stage {
+            Stage::Lookup => "lookup",
+            Stage::Connect => "connect",
+            Stage::Tls | Stage::Answer => "tls",
+        };
+        let why = match self.cause {
+            Cause::NoAddress => "no_address",
+            Cause::Refused => "refused",
+            Cause::Cut => "cut",
+            Cause::Silent => "silent",
+            Cause::NoWay => "no_way",
+            Cause::UnknownAuthority | Cause::WrongHost | Cause::Expired => "certificate",
+            Cause::Proxy => "proxy",
+            Cause::OldTls | Cause::Nonsense | Cause::Cancelled | Cause::Other(_) => "other",
+        };
+        (at, why)
+    }
+
     /// In one plain sentence, without a final point.
     pub fn words(&self, host: &str) -> String {
         match (&self.cause, self.stage) {
@@ -205,8 +249,8 @@ impl Trouble {
             (Cause::UnknownAuthority, _) => format!("the certificate of {host} comes from an authority this system does not know"),
             (Cause::WrongHost, _) => format!("the certificate shown is not for {host}"),
             (Cause::Expired, _) => format!("the certificate of {host} has expired by this sandbox's clock"),
-            (Cause::OldTls, _) => format!("{host} does not offer TLS 1.3"),
-            (Cause::Nonsense, _) => format!("something else than WatchFor answers at {host}"),
+            (Cause::OldTls, _) => format!("{host} does not agree on TLS 1.3"),
+            (Cause::Nonsense, _) => format!("whoever answers at {host} does not speak TLS"),
             (Cause::Proxy, _) => format!("the proxy does not let this sandbox through to {host}"),
             (Cause::Cancelled, _) => "stopped".into(),
             (Cause::Other(why), _) => format!("no connection to {host}: {why}"),
@@ -341,6 +385,34 @@ impl Client {
         Ok(Self { host, proxy, tls: tls.into(), line: None, cancel: None, address: None })
     }
 
+    /// A client for another host that believes the same certificates.
+    #[must_use]
+    pub fn toward(&self, host: Host, proxy: Option<Proxy>) -> Self {
+        Self { host, proxy, tls: self.tls.clone(), line: None, cancel: None, address: None }
+    }
+
+    /// Finds out whether the host can be reached, and in how many milliseconds: name, connection, and if `greet`,
+    /// encryption. Then the connection is closed; nothing is asked for.
+    pub fn knock(&mut self, greet: bool, limit: Duration) -> Result<u32, Trouble> {
+        let begin = sys::clock(Clock::Steady);
+        let mut timing = Timing::default();
+        let wire = self.wire(limit, &mut timing)?;
+        if greet {
+            match self.handshake(wire, &mut timing) {
+                Ok(line) => {
+                    self.line = Some(line);
+                    self.close();
+                }
+                // It does not speak the newest TLS, or wants to be greeted in another way. But it is there and it answers.
+                Err(Trouble { cause: Cause::OldTls, .. }) => {}
+                // An image without any authorities: many programs bring their own, so that says nothing about the way there.
+                Err(Trouble { cause: Cause::UnknownAuthority, .. }) if !trust::on_this_system() => {}
+                Err(trouble) => return Err(trouble),
+            }
+        }
+        Ok(ms(sys::clock(Clock::Steady).saturating_sub(begin)).ceil() as u32)
+    }
+
     /// Lets this bell break off whatever the client waits for.
     pub fn cancel_with(&mut self, bell: Arc<File>) {
         self.cancel = Some(bell);
@@ -397,6 +469,12 @@ impl Client {
     }
 
     fn dial(&mut self, limit: Duration, timing: &mut Timing) -> Result<Line, Trouble> {
+        let wire = self.wire(limit, timing)?;
+        self.handshake(wire, timing)
+    }
+
+    /// Looks up the name and connects, through the proxy if there is one.
+    fn wire(&mut self, limit: Duration, timing: &mut Timing) -> Result<Wire, Trouble> {
         let target = self.proxy.as_ref().map_or(&self.host, |p| &p.host);
         let begin = sys::clock(Clock::Steady);
         let nowhere = Trouble { stage: Stage::Lookup, cause: Cause::NoAddress };
@@ -422,7 +500,7 @@ impl Client {
                         pass_proxy(&mut wire, proxy, &self.host)?;
                     }
                     timing.tcp = Some(ms(sys::clock(Clock::Steady).saturating_sub(now)));
-                    return self.handshake(wire, timing);
+                    return Ok(wire);
                 }
                 Err(e) => trouble = Trouble::from_io(Stage::Connect, &e),
             }
@@ -624,7 +702,13 @@ impl Cause {
             TlsError::InvalidCertificate(CertificateError::UnknownIssuer | CertificateError::BadSignature) => Self::UnknownAuthority,
             TlsError::InvalidCertificate(CertificateError::NotValidForName | CertificateError::NotValidForNameContext { .. }) => Self::WrongHost,
             TlsError::InvalidCertificate(CertificateError::Expired | CertificateError::ExpiredContext { .. }) => Self::Expired,
-            TlsError::PeerIncompatible(_) | TlsError::AlertReceived(AlertDescription::ProtocolVersion) => Self::OldTls,
+            TlsError::PeerIncompatible(_)
+            | TlsError::AlertReceived(
+                AlertDescription::ProtocolVersion
+                | AlertDescription::HandshakeFailure
+                | AlertDescription::InsufficientSecurity
+                | AlertDescription::NoApplicationProtocol,
+            ) => Self::OldTls,
             TlsError::InvalidMessage(_) => Self::Nonsense,
             other => Self::Other(text::clean(other.to_string().as_bytes())),
         }
@@ -666,6 +750,28 @@ mod tests {
         }
         assert!(Host::from_url(&format!("https://{}", "a".repeat(254))).is_err());
         assert!(host("http://x").unwrap_err().contains("https://"));
+    }
+
+    #[test]
+    fn addresses_to_look_at() {
+        let label = |text| Host::from_address(text).map(|(h, _)| h.label());
+        for (text, want) in [
+            ("github.com", "github.com"),
+            (" API.OpenAI.com ", "api.openai.com"),
+            ("db.internal:5432", "db.internal:5432"),
+            ("https://api.openai.com/v1/chat?x=1", "api.openai.com"),
+            ("https://pypi.org:443", "pypi.org"),
+            ("http://plain.example/", "plain.example:80"),
+            ("10.0.0.5:6379", "10.0.0.5:6379"),
+            ("[2001:db8::1]:22", "[2001:db8::1]:22"),
+        ] {
+            assert_eq!(label(text).as_deref(), Some(want), "{text}");
+        }
+        let tls = |text| Host::from_address(text).unwrap().1;
+        assert!(tls("a.b") && tls("a.b:443") && tls("https://a.b:8443") && !tls("a.b:8443") && !tls("http://a.b"));
+        for bad in ["", "a b", "ftp://x", "me:secret@host", "https://me:secret@host/", "x:0", "x:99999", "ž.lt", "a\"b", "<b>"] {
+            assert_eq!(label(bad), None, "{bad:?}");
+        }
     }
 
     #[test]

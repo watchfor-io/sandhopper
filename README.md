@@ -16,7 +16,7 @@ Named after the sandhopper, a tiny animal that lives in the sand and jumps.
 When a sandbox slows down or dies, sandhopper tells you why: out of memory and which program it was, held
 back by the CPU limit, disk full, a command that failed. One file, less than 2 MB of memory, no open port.
 
-> **Status:** version 0.1.4, young. Tried in real sandboxes at E2B, Daytona, Modal and Vercel and in
+> **Status:** version 0.2.0, young. Tried in real sandboxes at E2B, Daytona, Modal and Vercel and in
 > containers with Podman. What was not tried yet says so in [docs/providers.md](docs/providers.md).
 
 ## Quick start
@@ -34,7 +34,7 @@ nothing else needed. To see whether it works:
 
 ```
 $ sandhopper check
-sandhopper 0.1.4
+sandhopper 0.2.0
 
   Sandbox      Modal, run-1
   Region       us-east
@@ -78,6 +78,7 @@ All from the environment. Only the token is needed.
 | `WATCHFOR_ID` | id of this sandbox, if the provider's own does not fit |
 | `WATCHFOR_NAME`, `WATCHFOR_TEMPLATE` | names to show |
 | `WATCHFOR_TAGS` | `team=agents,env=prod` |
+| `WATCHFOR_REACH` | `github.com,db.internal:5432`: can the sandbox reach these? 10 at most, [see below](#can-it-reach-what-it-needs) |
 | `WATCHFOR_EVERY` | seconds between reports, if WatchFor's choice is too often; 300 at most |
 | `WATCHFOR_MEMORY_MB`, `WATCHFOR_CPUS` | the real size, where the provider hides it |
 | `WATCHFOR_URL` | another server, `https` only |
@@ -120,6 +121,25 @@ Measured against the limits of the sandbox, not of the machine under it. What ca
 The first report goes out at once, the second after 5 seconds, then one every 15 seconds. Every field is in
 [docs/protocol.md](docs/protocol.md). Of processes it sends names only, never arguments, variables or contents of files.
 
+## Can it reach what it needs
+
+A sandbox often has a list of addresses it may talk to, and an install or a call to a model that hangs rarely says that this
+is why. Name up to 10 addresses, and sandhopper looks at them from inside:
+
+```sh
+export WATCHFOR_REACH="github.com,pypi.org,api.openai.com,db.internal:5432"
+```
+
+It looks up the name, connects and, on port 443 or with `https://`, checks the certificate. Then it closes the connection:
+nothing is asked for and nothing is downloaded. The proxy settings count here, too. In an image without certificate
+authorities the certificate is not judged: many programs bring their own.
+
+- The first look is right after the first report, the next every 5 minutes, and every minute while something cannot be reached.
+- A failure is looked at again after 5 seconds, so one lost packet is no outage. After a restore everything is looked at anew.
+- All addresses at the same time, each for at most 5 seconds, beside the reports: an address that never answers delays nothing.
+
+`sandhopper check` shows the same on the spot.
+
 ## What it costs the sandbox
 
 Version 0.1.4 in a Firecracker microVM with one processor and 512 MB, medians:
@@ -131,7 +151,9 @@ Version 0.1.4 in a Firecracker microVM with one processor and 512 MB, medians:
 | Your program starts later by | 4 to 6 ms |
 | First report accepted after the start | 14 to 16 ms |
 | Back after a restore from a snapshot | 12 ms |
-| File | 1.6 MB, static |
+| File | 1.7 MB, static |
+
+The file is that of 0.2.0, which needs as much memory as 0.1.4 did, and about 0.1 MB more with five addresses to look at.
 
 How that was measured, what it is compared with, and where the numbers are weak: [benchmarks/](benchmarks/README.md#sandhopper-itself).
 

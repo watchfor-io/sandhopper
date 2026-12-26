@@ -4,8 +4,10 @@
 use crate::identity::Identity;
 use crate::json::Writer;
 use crate::net::{Answer, Trouble};
+use crate::reach::Look;
 use crate::sample::{Event, Sample};
 use std::collections::VecDeque;
+use std::sync::Arc;
 use std::time::Duration;
 
 /// Samples kept while the server cannot be reached: half an hour at the usual interval.
@@ -91,6 +93,7 @@ struct Sealed {
     events: usize,
     info: bool,
     run: bool,
+    reach: Option<Arc<Look>>,
     tries: u32,
 }
 
@@ -133,6 +136,10 @@ pub struct Reporter {
     /// When that was so the last time.
     hurried: Option<Duration>,
     run: Option<Run>,
+    /// What was seen of the addresses and nobody has been told yet.
+    reach: Option<Arc<Look>>,
+    /// It is news: something can be reached no more, or again.
+    reach_is_news: bool,
     sealed: Option<Sealed>,
     seq: u64,
     /// The server has taken a request of this boot.
@@ -168,6 +175,8 @@ impl Reporter {
             hurry: false,
             hurried: None,
             run: None,
+            reach: None,
+            reach_is_news: false,
             sealed: None,
             seq: 0,
             opened: false,
@@ -242,10 +251,24 @@ impl Reporter {
 
     /// Adds an event that may be the last one this sandbox can tell. It does not wait as long as others.
     pub fn add_last_words(&mut self, event: Event, now: Duration) {
+        self.hurry_up(now);
+        self.add_event(event);
+    }
+
+    fn hurry_up(&mut self, now: Duration) {
         if self.hurried.is_none_or(|at| now >= at + HURRY_AGAIN) {
             (self.hurry, self.hurried) = (true, Some(now));
         }
-        self.add_event(event);
+    }
+
+    /// Adds what was seen of the addresses. It goes with the next report. That comes soon if it is news, and at once
+    /// if it is bad news: a sandbox may be gone a few seconds later.
+    pub fn add_reach(&mut self, look: Look, news: bool, now: Duration) {
+        if news && !look.fine() {
+            self.hurry_up(now);
+        }
+        self.reach_is_news |= news;
+        self.reach = Some(look.into());
     }
 
     /// The clock was set by `seconds`: what waits to be sent moves with it.
@@ -266,6 +289,8 @@ impl Reporter {
             self.samples.clear();
             self.events.clear();
         }
+        // Another network, maybe.
+        (self.reach, self.reach_is_news) = (None, false);
         self.identity = identity;
         self.started = started;
         (self.seq, self.opened, self.since_info, self.failures) = (0, false, 0, 0);
@@ -297,7 +322,7 @@ impl Reporter {
     pub fn due(&self) -> Duration {
         let wish = if self.ending || !self.opened || self.sealed.is_some() {
             Duration::ZERO
-        } else if !self.events.is_empty() {
+        } else if !self.events.is_empty() || self.reach_is_news {
             let gap = if self.hurry { HURRY_GAP } else { EVENT_GAP };
             self.last_sent.map_or(Duration::ZERO, |last| last + gap).min(self.next)
         } else {
@@ -328,13 +353,15 @@ impl Reporter {
             Why::End
         } else if !self.opened {
             if self.known { Why::Restore } else { Why::Start }
-        } else if !self.events.is_empty() && now < self.next {
+        } else if (!self.events.is_empty() || self.reach_is_news) && now < self.next {
             Why::Event
         } else {
             Why::Tick
         };
         let info = !self.opened || self.since_info + 1 >= INFO_EVERY;
-        let mut sealed = Sealed { seq: self.seq, why, samples: 0, events: self.events.len(), info, run: self.ending && self.run.is_some(), tries: 1 };
+        let run = self.ending && self.run.is_some();
+        self.reach_is_news = false;
+        let mut sealed = Sealed { seq: self.seq, why, samples: 0, events: self.events.len(), info, run, reach: self.reach.take(), tries: 1 };
         // Everything but the samples first, then as many samples as fit.
         let mut size = self.write(&sealed).body.len();
         for sample in &self.samples {
@@ -382,6 +409,9 @@ impl Reporter {
             out.open('[');
             self.events.iter().take(sealed.events).for_each(|e| e.write(&mut out));
             out.close(']');
+        }
+        if let Some(look) = &sealed.reach {
+            look.write(&mut out);
         }
         if let Some(run) = self.run.as_ref().filter(|_| sealed.run) {
             out.key("run");
@@ -572,6 +602,34 @@ mod tests {
         assert!(!r.ended());
         r.answered(says(202), s(120), 1.0);
         assert!(r.ended());
+    }
+
+    #[test]
+    fn addresses_go_with_one_report_and_bad_news_hurry() {
+        let look = |good: bool| {
+            let result = if good { Ok(7) } else { Err(Trouble { stage: Stage::Connect, cause: Cause::Silent }) };
+            Look { time: 1, found: vec![crate::reach::Found { address: "a.b".into(), result, since: 1 }] }
+        };
+        let mut r = reporter();
+        r.request(s(100));
+        r.add_reach(look(false), true, s(100));
+        assert!(!r.request(s(101)).body.contains("reach"), "the first one, sent again, stays as it was");
+        r.answered(says(202), s(101), 1.0);
+        assert_eq!(r.due(), s(102), "bad news");
+        let told = r.request(s(102));
+        assert!(told.body.contains(r#""reach":{"t":1,"list":[{"a":"a.b","at":"connect","no":"silent","since":1}]}"#));
+        r.answered(dead(), s(102), 1.0);
+        r.add_reach(look(true), true, s(103));
+        assert_eq!(r.request(s(103)), told, "sent again without a change");
+        r.answered(says(202), s(103), 1.0);
+        assert_eq!(r.due(), s(108), "good news wait for others");
+        assert!(r.request(s(108)).body.contains(r#"{"a":"a.b","ms":7}"#));
+        r.answered(says(202), s(108), 1.0);
+        r.add_reach(look(true), false, s(110));
+        assert_eq!(r.due(), s(123), "no news go with the usual report");
+        assert!(r.request(s(123)).body.contains("reach"));
+        r.answered(says(202), s(123), 1.0);
+        assert!(!r.request(s(138)).body.contains("reach"), "said once");
     }
 
     #[test]
