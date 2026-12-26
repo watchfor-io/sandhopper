@@ -8,12 +8,12 @@ makes a folder for the version in `Cargo.toml`, and an `install.sh` that loads f
 
 ```
 dist/install.sh
-dist/0.1.4/SHA256SUMS
-dist/0.1.4/sandhopper-linux-amd64
-dist/0.1.4/sandhopper-linux-arm64
+dist/0.2.0/SHA256SUMS
+dist/0.2.0/sandhopper-linux-amd64
+dist/0.2.0/sandhopper-linux-arm64
 ```
 
-All of `dist/` goes to `https://watchfor.io/sandhopper/`, the folder first and `install.sh` last. Folders of older versions stay, so an install that has just begun ends well, and `WATCHFOR_VERSION=0.1.4` chooses one.
+All of `dist/` goes to `https://watchfor.io/sandhopper/`, the folder first and `install.sh` last. Folders of older versions stay, so an install that has just begun ends well, and `WATCHFOR_VERSION=0.2.0` chooses one.
 
 It needs Rust with the targets `x86_64-unknown-linux-musl` and `aarch64-unknown-linux-musl`, and a C compiler for ring: zig, or clang for both targets. All crates are pinned in `Cargo.lock`.
 

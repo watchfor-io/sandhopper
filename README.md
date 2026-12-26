@@ -142,18 +142,18 @@ authorities the certificate is not judged: many programs bring their own.
 
 ## What it costs the sandbox
 
-Version 0.1.4 in a Firecracker microVM with one processor and 512 MB, medians:
+Version 0.2.0 in a Firecracker microVM with one processor and 512 MB, medians:
 
 | | |
 | --- | --- |
 | Memory, all of its processes | 1.6 MB |
 | CPU, with a report every 15 seconds | 13 ms per minute, 0.02 % of one processor |
 | Your program starts later by | 4 to 6 ms |
-| First report accepted after the start | 14 to 16 ms |
+| First report accepted after the start | 14 to 17 ms |
 | Back after a restore from a snapshot | 12 ms |
 | File | 1.7 MB, static |
 
-The file is that of 0.2.0, which needs as much memory as 0.1.4 did, and about 0.1 MB more with five addresses to look at.
+With five addresses to look at (`WATCHFOR_REACH`) it takes about 0.1 MB more memory.
 
 How that was measured, what it is compared with, and where the numbers are weak: [benchmarks/](benchmarks/README.md#sandhopper-itself).
 
