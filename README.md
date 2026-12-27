@@ -7,6 +7,18 @@
 
 <p align="center"><b>Keep your sandboxes in check.</b></p>
 
+<p align="center">
+  <a href="https://github.com/watchfor-io/sandhopper/actions/workflows/ci.yml"><img src="https://github.com/watchfor-io/sandhopper/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/watchfor-io/sandhopper/releases/latest"><img src="https://img.shields.io/github/v/release/watchfor-io/sandhopper" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache 2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://watchfor.io/sandhopper">Every measurement, with charts</a> ·
+  <a href="https://watchfor.io/docs/sandboxes">Documentation</a> ·
+  <a href="https://watchfor.io/blog/how-we-built-sandhopper">How it was built</a>
+</p>
+
 The sandbox agent of [WatchFor](https://watchfor.io): a very small monitoring
 agent that lives inside a sandbox, a microVM or a container that starts in
 milliseconds, runs somebody's code and is gone.
@@ -21,7 +33,14 @@ back by the CPU limit, disk full, a command that failed. One file, less than 2 M
 
 ## Quick start
 
-Create a sandbox monitor in [WatchFor](https://watchfor.io). It gives you a key. Then, in the sandbox:
+Is this sandbox any good? The speed test needs no account and takes about 5 seconds:
+
+```sh
+curl -fsSL https://watchfor.io/sandhopper/install.sh | sh && sandhopper test
+```
+
+To watch your sandboxes, open **Sandboxes** in [WatchFor](https://watchfor.io/sandbox-monitoring) and create a group. It gives
+you a key, and your backend makes a token from it for each sandbox ([how](#keys-and-tokens)). Then, in the sandbox:
 
 ```sh
 curl -fsSL https://watchfor.io/sandhopper/install.sh | sh
@@ -192,7 +211,7 @@ change the choice is in [`benchmarks/`](benchmarks/README.md#what-would-change-t
 - The token is taken out of the environment at the start and is in no output.
 - Code with enough rights can always stop it or feed it false numbers. That is why a sandbox that goes silent is a signal of its own.
 
-Threats and answers one by one: [docs/design.md](docs/design.md#security).
+Threats and answers one by one: [docs/design.md](docs/design.md#security). Found a hole? [SECURITY.md](SECURITY.md).
 
 ## Known limits
 
