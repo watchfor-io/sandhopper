@@ -1,0 +1,36 @@
+name: Rust and zig
+description: The exact compilers a release is built with. Others give other bytes.
+
+inputs:
+  components:
+    description: Extra parts of Rust, for example rustfmt,clippy
+    default: ""
+  cross:
+    description: "true: zig and the targets for the static files too"
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Rust
+      shell: bash
+      env:
+        RUST: 1.100.1
+        COMPONENTS: ${{ inputs.components }}
+        CROSS: ${{ inputs.cross }}
+      run: |
+        rustup toolchain install "$RUST" --profile minimal ${COMPONENTS:+--component "$COMPONENTS"}
+        rustup default "$RUST"
+        if [ "$CROSS" = true ]; then rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl; fi
+    - name: zig, the C compiler for ring
+      if: inputs.cross == 'true'
+      shell: bash
+      env:
+        ZIG: 0.17.1
+        ZIG_SHA256: 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
+      run: |
+        curl -fsSL --proto =https --retry 3 -o "$RUNNER_TEMP/zig.tar.xz" "https://ziglang.org/download/$ZIG/zig-x86_64-linux-$ZIG.tar.xz"
+        echo "$ZIG_SHA256  $RUNNER_TEMP/zig.tar.xz" | sha256sum --check
+        mkdir "$RUNNER_TEMP/zig"
+        tar -xJf "$RUNNER_TEMP/zig.tar.xz" -C "$RUNNER_TEMP/zig" --strip-components=1
+        echo "$RUNNER_TEMP/zig" >> "$GITHUB_PATH"

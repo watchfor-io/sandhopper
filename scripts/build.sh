@@ -14,6 +14,10 @@ target_dir=${CARGO_TARGET_DIR:-$source/target}
 sysroot=$(rustc --print sysroot)
 commit=$(rustc -vV | sed -n 's/^commit-hash: //p')
 
+# First of all, because the folders of the crates are named in the flags below: on a machine that has none of them yet,
+# their paths would stay as they are, and the bytes would be others than everywhere else.
+cargo fetch --locked --quiet
+
 unit=$(printf '\037') # separates flags, so that paths may have spaces
 flags=
 remap() { flags="${flags:+$flags$unit}--remap-path-prefix=$1=$2"; }
@@ -72,10 +76,17 @@ for arch in ${*:-amd64 arm64}; do
 	fi
 	mv "$file.new" "$file"
 done
-sed "s/^newest=.*/newest=$version/" install.sh >"$dist/install.sh.new"
-grep -q "^newest=$version\$" "$dist/install.sh.new" || { echo "build.sh: install.sh has no line for the version" >&2; exit 1; }
+(cd "$files" && sha256sum sandhopper-linux-* >SHA256SUMS)
+# install.sh knows the version and the sums. One architecture alone leaves the other at "unknown", which no file has.
+cp install.sh "$dist/install.sh.new"
+fill() {
+	sed -i "s/^$1=unknown\$/$1=$2/" "$dist/install.sh.new"
+	grep -q "^$1=$2\$" "$dist/install.sh.new" || { echo "build.sh: install.sh has no line for $1" >&2; exit 1; }
+}
+fill newest "$version"
+while read -r sum file; do
+	fill "sum_${file##*-}" "$sum"
+done <"$files/SHA256SUMS"
 chmod 755 "$dist/install.sh.new"
 mv "$dist/install.sh.new" "$dist/install.sh"
-cd "$files"
-sha256sum sandhopper-linux-* >SHA256SUMS
-cat SHA256SUMS
+cat "$files/SHA256SUMS"

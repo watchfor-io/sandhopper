@@ -99,6 +99,7 @@ After it: a new connection, certificate authorities and token read again, a new 
 | A hostile answer | Size, time, headers and JSON are bounded. The only things taken from it are the seconds until the next report, a reason from a fixed list, and for `check` one https address |
 | The server is taken over | There is no command in the protocol, and nothing in the agent that would run one. It has no way to update itself |
 | `WATCHFOR_REACH` names an address it should not | The sandbox connects, as any program in it could, and says nothing there but the greeting of TLS. The server is told whether that worked, never what was answered |
+| The download is changed | The installer has the sums of the files in it and takes no address without TLS. How to be sure of the installer too: [verify.md](verify.md) |
 | Hostile names and files | Parsers take bytes, have no way to panic on them, and are tested with broken input. Only names of processes are sent, never arguments, environment or contents of files |
 | Something connects to the agent | It listens on nothing |
 | Somebody uses it to get rights | It needs none, runs as whoever starts it, and is not setuid |
@@ -129,4 +130,4 @@ HTTP and JSON are written by hand: the agent sends one kind of request and reads
 | Every byte that is asked for is given back: thousands of reports, connections and samples | `tests/leaks.rs` |
 | Exit codes, signals, orphans, pause, no room, no rights, in real containers | `tests/container/test.py` |
 | Out of memory in 72 ways: six programs, three limits, with and without swap, `run` and `start`, each as often as you like | `tests/container/memory.py` |
-| The installer, in several images, against a server that misbehaves | `tests/install/run.sh` |
+| The installer, in several images, against a server that misbehaves or was changed | `tests/install/run.sh` |
