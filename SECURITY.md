@@ -9,5 +9,7 @@ a public issue for anything that could be exploited before a fix is out.
 Supported: the latest release. Fixes ship as a new release, never as a
 rewritten one.
 
+How to check that a file is the released one: [docs/verify.md](docs/verify.md).
+
 What sandhopper does and doesn't do, and each threat with its answer:
 [docs/design.md](docs/design.md#security).

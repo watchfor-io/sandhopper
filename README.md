@@ -28,7 +28,7 @@ Named after the sandhopper, a tiny animal that lives in the sand and jumps.
 When a sandbox slows down or dies, sandhopper tells you why: out of memory and which program it was, held
 back by the CPU limit, disk full, a command that failed. One file, less than 2 MB of memory, no open port.
 
-> **Status:** version 0.2.0, young. Tried in real sandboxes at E2B, Daytona, Modal and Vercel and in
+> **Status:** version 0.2.1, young. Tried in real sandboxes at E2B, Daytona, Modal and Vercel and in
 > containers with Podman. What was not tried yet says so in [docs/providers.md](docs/providers.md).
 
 ## Quick start
@@ -49,11 +49,12 @@ sandhopper start
 ```
 
 The installer puts it into `/usr/local/bin`, or into `~/.local/bin` if you are not root. Linux on x86-64 and arm64,
-nothing else needed. To see whether it works:
+nothing else needed. It installs only the file whose SHA-256 is written in it. For production, keep the file and its sum in
+your own image: [is this the real file?](docs/verify.md) To see whether it works:
 
 ```
 $ sandhopper check
-sandhopper 0.2.0
+sandhopper 0.2.1
 
   Sandbox      Modal, run-1
   Region       us-east
@@ -103,7 +104,7 @@ All from the environment. Only the token is needed.
 | `WATCHFOR_URL` | another server, `https` only |
 | `HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`, `NO_COLOR` | work as usual |
 
-The installer takes `WATCHFOR_VERSION` for another version than the newest.
+The installer takes `WATCHFOR_VERSION` for another version than the newest, and `WATCHFOR_SHA256` for the sum its file must have.
 
 ## Keys and tokens
 

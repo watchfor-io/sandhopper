@@ -4,12 +4,18 @@
 #   curl -fsSL https://watchfor.io/sandhopper/install.sh | sh
 #
 # As root, or with a sudo that asks for no password, it goes to /usr/local/bin, otherwise to ~/.local/bin.
-# WATCHFOR_VERSION chooses another version than the newest, for example 0.1.2.
+# WATCHFOR_VERSION chooses another version than the newest, for example 0.1.2, and WATCHFOR_SHA256 the sum its file must have.
 # SANDHOPPER_BASE names another place to load from. Nothing else on the system is changed, and nothing is started.
+#
+# The sums of the newest files are written below, so a file that was changed on the server, in a cache or on the way is
+# not installed. To be sure of this script too, keep a file and its sum in your own image: docs/verify.md.
 
 set -eu
 
-newest=unknown # scripts/build.sh writes the version here
+# scripts/build.sh writes these three.
+newest=unknown
+sum_amd64=unknown
+sum_arm64=unknown
 
 fail() {
 	echo "sandhopper: $1" >&2
@@ -81,8 +87,8 @@ main() {
 
 	[ "$(uname -s)" = Linux ] || fail "it runs on Linux only."
 	case $(uname -m) in
-	x86_64 | amd64) file=sandhopper-linux-amd64 ;;
-	aarch64 | arm64) file=sandhopper-linux-arm64 ;;
+	x86_64 | amd64) file=sandhopper-linux-amd64 want=$sum_amd64 ;;
+	aarch64 | arm64) file=sandhopper-linux-arm64 want=$sum_arm64 ;;
 	*) fail "there is no version for $(uname -m), only for x86-64 and arm64." ;;
 	esac
 	has curl || has wget || fail "curl or wget is needed to load it."
@@ -96,12 +102,17 @@ main() {
 	trap 'exit 1' HUP INT TERM
 
 	load "$from/$file" "$work/$file" || fail "cannot load $from/$file"
-	load "$from/SHA256SUMS" "$work/SHA256SUMS" || fail "cannot load $from/SHA256SUMS"
-	want=$(listed_sum "$work/SHA256SUMS" "$file")
+	if [ -n "${WATCHFOR_SHA256:-}" ]; then
+		want=$WATCHFOR_SHA256
+	elif [ "$version" != "$newest" ]; then
+		# This script knows only the sums of the newest version. Those of another one come from where the file does.
+		load "$from/SHA256SUMS" "$work/SHA256SUMS" || fail "cannot load $from/SHA256SUMS"
+		want=$(listed_sum "$work/SHA256SUMS" "$file")
+	fi
 	have=$(sum_of "$work/$file")
 	have=${have%% *}
 	[ -n "$have" ] || fail "sha256sum, shasum or openssl is needed to check the file."
-	[ -n "$want" ] && [ "$want" = "$have" ] || fail "the file is damaged: its SHA-256 is not the one in SHA256SUMS. Nothing was installed."
+	[ "$want" = "$have" ] || fail "this is not the file that was released: its SHA-256 is $have, not ${want:-in the list}. Nothing was installed."
 
 	system=/usr/local/bin
 	home=${HOME:-}

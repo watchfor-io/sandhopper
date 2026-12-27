@@ -1,0 +1,129 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+
+# A release needs two approvals by watchfor-release: one for the pull request
+# that changes the version, one here, before anything becomes public.
+#
+#   build      makes the files from the tag and uploads them as a DRAFT.
+#   reproduce  a fresh machine makes them again, in another folder, and
+#              compares every byte with the draft.
+#   publish    waits for the approval (environment "release"). It checks that
+#              the draft still holds exactly what was compared, writes down in
+#              GitHub's public log which source and workflow the files come
+#              from, and only then publishes.
+#
+# There is no signing key that could be stolen: the last step signs with a
+# certificate that GitHub issues to this workflow for a few minutes.
+# How to check a file: docs/verify.md.
+jobs:
+  build:
+    name: Build a draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write # create the draft and upload to it
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The tag is a version, the one in Cargo.toml, and on main
+        run: |
+          version=$(sed -n '/^\[package\]/,/^\[/s/^version = "\(.*\)"$/\1/p' Cargo.toml)
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "the tag is $GITHUB_REF_NAME, Cargo.toml says $version"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$GITHUB_SHA is not on main"; exit 1; }
+          awk -v v="## $version " 'index($0, v) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          grep -q . "$RUNNER_TEMP/notes.md" || { echo "CHANGELOG.md has nothing about $version"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/tools
+        with:
+          cross: "true"
+      - run: scripts/build.sh
+      - name: Upload the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "sandhopper $VERSION" --notes-file "$RUNNER_TEMP/notes.md" \
+            "dist/$VERSION/sandhopper-linux-amd64" "dist/$VERSION/sandhopper-linux-arm64" "dist/$VERSION/SHA256SUMS" dist/install.sh
+
+  reproduce:
+    name: Build it again and compare
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      # Only read, but GitHub shows drafts to nobody without the right to write.
+      contents: write
+    outputs:
+      sums: ${{ steps.compare.outputs.sums }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: somewhere/else
+      - name: The compilers
+        run: mkdir -p .github && cp -r somewhere/else/.github/actions .github/
+      - uses: ./.github/actions/tools
+        with:
+          cross: "true"
+      - run: somewhere/else/scripts/build.sh
+        env:
+          DIST: ${{ runner.temp }}/again
+      - name: Every byte is the same
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          draft=$RUNNER_TEMP/draft
+          again=$RUNNER_TEMP/files
+          mkdir "$again"
+          cp "$RUNNER_TEMP/again/$version"/* "$RUNNER_TEMP/again/install.sh" "$again/"
+          [ "$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true ]
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir "$draft"
+          diff -r "$again" "$draft"
+          cd "$draft"
+          sha256sum -- * | tee "$RUNNER_TEMP/sums"
+          echo "sums=$(base64 -w0 < "$RUNNER_TEMP/sums")" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Publish
+    needs: reproduce
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: release # waits here for the second approval
+    permissions:
+      contents: write # publish the draft
+      id-token: write # the short-lived certificate
+      attestations: write
+    steps:
+      - name: The draft is what was compared
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMS: ${{ needs.reproduce.outputs.sums }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir files
+          printf '%s' "$SUMS" | base64 -d > sums
+          [ "$(wc -l < sums)" = "$(find files -type f | wc -l)" ]
+          (cd files && sha256sum --strict --check ../sums)
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: files/*
+      - name: Check it as anybody can, then publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in files/*; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" --source-ref "$GITHUB_REF" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+          done
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false
