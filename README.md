@@ -49,8 +49,9 @@ sandhopper start
 ```
 
 The installer puts it into `/usr/local/bin`, or into `~/.local/bin` if you are not root. Linux on x86-64 and arm64,
-nothing else needed. It installs only the file whose SHA-256 is written in it. For production, keep the file and its sum in
-your own image: [is this the real file?](docs/verify.md) To see whether it works:
+nothing else needed. It installs only the file whose SHA-256 is written in it. You can take the installer
+from the release on GitHub instead, and for production keep the file and its sum in your own image:
+[is this the real file?](docs/verify.md) To see whether it works:
 
 ```
 $ sandhopper check
