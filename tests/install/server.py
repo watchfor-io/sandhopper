@@ -9,7 +9,7 @@ port, folder = int(sys.argv[1]), sys.argv[2]
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
-        for path, to in (("/away/", f"http://localhost:{port}/good/"), ("/near/", f"https://localhost:{port + 1}/good/")):
+        for path, to in (("/away/", f"http://server.test:{port}/good/"), ("/near/", f"https://server.test:{port + 1}/good/")):
             if self.path.startswith(path):
                 self.send_response(302)
                 self.send_header("Location", to + self.path[len(path):])

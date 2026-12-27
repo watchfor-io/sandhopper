@@ -19,18 +19,19 @@ for arch in amd64 arm64; do printf '#!/bin/sh\necho stolen\n' >"$work/swapped/$n
 (cd "$work/swapped/$newest" && sha256sum sandhopper-linux-* >SHA256SUMS)
 cp -r "$work/swapped/$newest" "$work/swapped/0.0.1-old"
 right=$(sha256sum "$dist/$newest/sandhopper-linux-amd64"); right=${right%% *}
-openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 2 -subj /CN=localhost -addext subjectAltName=DNS:localhost \
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 2 -subj /CN=server.test -addext subjectAltName=DNS:server.test \
 	-keyout "$work/key.pem" -out "$work/cert.pem" 2>/dev/null
 chmod 755 "$work"; chmod 644 "$work/cert.pem"
 python3 tests/install/server.py "$port" "$work" & server=$!
 trap 'kill $server; rm -rf "$work"' EXIT
 sleep 1
 url=http://127.0.0.1:$port
-secure=https://localhost:$((port + 1))
+# A name of its own: localhost can also be ::1, where nobody listens, and busybox does not try the second address.
+secure=https://server.test:$((port + 1))
 
 # try NAME IMAGE EXPECTED SCRIPT: the output of the script has to contain EXPECTED.
 try() {
-	out=$(podman run --rm --name "sandhopper-install-$$" --network host --entrypoint sh -e "B=$url" -e "T=$secure" -v "$work/cert.pem:/etc/ssl/cert.pem:ro" -e CURL_CA_BUNDLE=/etc/ssl/cert.pem "$2" -c "$4" 2>&1)
+	out=$(podman run --rm --name "sandhopper-install-$$" --network host --add-host server.test:127.0.0.1 --entrypoint sh -e "B=$url" -e "T=$secure" -v "$work/cert.pem:/etc/ssl/cert.pem:ro" -e CURL_CA_BUNDLE=/etc/ssl/cert.pem "$2" -c "$4" 2>&1)
 	case $out in
 	*"$3"*) passed=$((passed + 1)); echo "ok    $1" ;;
 	*) failed=$((failed + 1)); echo "WRONG $1"; echo "$out" | sed 's/^/      /' ;;
